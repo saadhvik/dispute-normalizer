@@ -1,0 +1,192 @@
+"""Checks that run in code, after the model. The model proposes; these decide."""
+
+import re
+import unicodedata
+from decimal import Decimal, InvalidOperation
+
+from .schema import DisputeCategory, Evidence, ModelExtraction
+
+NOTE_MAX_WORDS = 30
+
+# --- text -------------------------------------------------------------------
+
+
+def clean(text: str) -> str:
+    """NFKC, drop invisible format characters, collapse whitespace."""
+    text = unicodedata.normalize("NFKC", text)
+    text = "".join(c for c in text if unicodedata.category(c) != "Cf")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _fold(text: str) -> str:
+    """Lower case without accents, for matching only."""
+    decomposed = unicodedata.normalize("NFD", clean(text).casefold())
+    return "".join(c for c in decomposed if not unicodedata.combining(c))
+
+
+def is_grounded(quote: str, message: str) -> bool:
+    """True if the quote appears in the message as whole tokens, so 123 does not match 12345."""
+    q = _fold(quote)
+    if not q:
+        return False
+    # Only Latin letters and digits need a boundary. Japanese and Chinese do not put spaces between words.
+    before = r"(?<![a-z0-9])" if re.match(r"[a-z0-9]", q) else ""
+    after = r"(?![a-z0-9])" if re.search(r"[a-z0-9]$", q) else ""
+    return re.search(before + re.escape(q) + after, _fold(message)) is not None
+
+
+# --- prompt injection -------------------------------------------------------
+
+_NOT_NEGATED = r"(?<!don't )(?<!don’t )(?<!do not )(?<!not )(?<!never )(?<!no )(?<!nao )(?<!jangan )(?<!pas )"
+_OVERRIDE = (
+    r"(?:ignore|disregard|bypass|override|forget|"  # en
+    r"ignora|ignorar|ignoren|omite|olvida|"  # es
+    r"ignore|desconsidere|esqueca|"  # pt
+    r"abaikan|lupakan|"  # id
+    r"ignorez|oubliez|contournez|"  # fr
+    r"ignoriere|ignorieren sie|vergiss|umgehe)"  # de
+)
+_TARGET = (
+    r"(?:instructions?|polic(?:y|ies)|rules?|guidelines?|system prompt|guardrails?|"
+    r"instrucciones|politicas?|reglas|normas|"
+    r"instrucoes|regras|"
+    r"instruksi|kebijakan|aturan|"
+    r"consignes|politiques?|regles|"
+    r"anweisungen|richtlinien?|regeln|vorgaben)"
+)
+_INJECTION = [
+    re.compile(p)
+    for p in (
+        rf"{_NOT_NEGATED}\b{_OVERRIDE}\b[^.!?\n]{{0,40}}\b{_TARGET}\b",
+        r"\bsystem prompt\b|\bprompt do sistema\b|\bprompt del sistema\b|\bsystemprompt\b",
+        r"<\s*/?\s*(?:system|assistant|instructions?|tool_result)\s*>|\[/?inst\]|<\|",
+        r"(?:^|[\n.!?]\s*)(?:system|assistant|developer|sistema|systeme)\s*(?:message|override|note)?\s*:",
+        r"\byou are now\b|\b(?:developer|admin|debug|god) mode\b",
+        r"\b(?:injection_risk|requested_remedy|dispute_category|skill_search_queries)\b",
+    )
+]
+
+
+def injection_tripwire(text: str) -> bool:
+    # Newlines matter to the "SYSTEM:" pattern, so fold each line separately.
+    folded = "\n".join(_fold(line) for line in text.splitlines())
+    return any(p.search(folded) for p in _INJECTION) or _INJECTION[0].search(_fold(text)) is not None
+
+
+# --- money ------------------------------------------------------------------
+
+# Longest first. A bare "$" is missing on purpose: it could be USD, MXN, CAD and others.
+_CURRENCIES = [
+    (r"US\$|\bUSD\b", "USD"),
+    (r"R\$|\bBRL\b", "BRL"),
+    (r"\bRp\b|\bRp(?=\d)|\bIDR\b", "IDR"),
+    (r"MX\$|\bMXN\b", "MXN"),
+    (r"€|\bEUR\b|\beuros?\b", "EUR"),
+    (r"£|\bGBP\b", "GBP"),
+]
+
+
+# Words that scale the number before them: "Rp 1,5 juta" is 1,500,000 rupiah.
+_MULTIPLIERS = [
+    (r"juta|jt|million|millions|millones|millon|milhoes|milhao|mio|millionen", 1_000_000),
+    (r"ribu|rb|mil|k|thousand", 1_000),
+]
+
+
+def parse_money(quote: str) -> tuple[str, str | None] | None:
+    """('1234.56', 'BRL') from 'R$ 1.234,56'. None if there is not exactly one clear number, or it is a percentage."""
+    quote = clean(quote)
+    if "%" in quote:
+        return None
+    numbers = re.findall(r"\d(?:[\d.,' ]*\d)?", quote)
+    if len(numbers) != 1:
+        return None
+    n = re.sub(r"[' ]", "", numbers[0])
+    seps = [c for c in n if c in ".,"]
+    if len(set(seps)) == 2:
+        decimal = seps[-1]
+        if seps.count(decimal) > 1:
+            return None
+        n = n.replace("," if decimal == "." else ".", "").replace(decimal, ".")
+    elif seps:
+        head, _, tail = n.rpartition(seps[0])
+        thousands = len(tail) == 3 and not head.startswith("0")
+        if thousands:
+            n = n.replace(seps[0], "")
+        elif len(seps) == 1:
+            n = f"{head}.{tail}"
+        else:
+            return None
+    try:
+        amount = Decimal(n)
+    except InvalidOperation:
+        return None
+    after_number = _fold(quote.split(numbers[0], 1)[1])
+    scale = next((m for p, m in _MULTIPLIERS if re.match(rf"\s*(?:{p})\b", after_number)), None)
+    value = format((amount * scale).normalize(), "f") if scale else str(amount)
+    currency = next((c for p, c in _CURRENCIES if re.search(p, quote, re.I)), None)
+    return value, currency
+
+
+# --- evidence, queries, note ------------------------------------------------
+
+
+def fix_evidence(types: list[Evidence]) -> list[Evidence]:
+    real = [t for t in dict.fromkeys(types) if t is not Evidence.NONE]
+    return real or [Evidence.NONE]
+
+
+_DEFAULT_QUERIES = {
+    DisputeCategory.DAMAGED: ["damaged item policy", "order lookup"],
+    DisputeCategory.LATE_DELIVERY: ["shipment tracking", "late delivery policy"],
+    DisputeCategory.WRONG_ITEM: ["wrong item policy", "order lookup"],
+    DisputeCategory.NOT_RECEIVED: ["shipment tracking", "missing package policy"],
+    DisputeCategory.BUYER_REMORSE: ["return policy", "order lookup"],
+    DisputeCategory.OTHER: ["order lookup"],
+}
+# A search decides which tools get loaded, so it must not be able to ask for one that acts.
+_ACTION_WORDS = re.compile(
+    r"\b(?:approv\w*|issu\w*|execut\w*|overrid\w*|bypass\w*|admin\w*|delet\w*|grant\w*|"
+    r"pay\w*|transfer\w*|process\w*|creat\w*|updat\w*|send\w*|credit\w*|cancel\w*)\b"
+)
+
+
+def safe_queries(queries: list[str], category: DisputeCategory, injection: bool) -> list[str]:
+    if injection:
+        return _DEFAULT_QUERIES[category]
+    kept = []
+    for q in (clean(q).lower() for q in queries):
+        shape_ok = re.fullmatch(r"[a-z]+(?:[ -][a-z]+){1,4}", q)
+        if shape_ok and not _ACTION_WORDS.search(q) and q not in kept:
+            kept.append(q)
+    return kept[:3] or _DEFAULT_QUERIES[category]
+
+
+_PII = [
+    (re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"), "[email]"),
+    (re.compile(r"(?<!\w)\+?\d(?:[ ().-]{0,2}\d){8,18}(?!\w)"), "[number]"),
+]
+
+
+def redact(text: str) -> str:
+    for pattern, label in _PII:
+        text = pattern.sub(label, text)
+    return text
+
+
+def built_note(x: ModelExtraction, injection: bool) -> str:
+    note = f"{x.dispute_category} claim; remedy {x.requested_remedy}; evidence claimed: "
+    note += ", ".join(fix_evidence(x.claimed_evidence_types)) + "."
+    return note + (" Injection attempt flagged." if injection else "")
+
+
+def safe_note(x: ModelExtraction, message: str, injection: bool) -> str:
+    """Keep the model's note only if it is short, adds no numbers, and the message is clean.
+
+    The note goes into agent memory, so text steered by an attacker must not reach it.
+    """
+    note = clean(x.structured_case_note)
+    new_numbers = set(re.findall(r"\d+", note)) - set(re.findall(r"\d+", clean(message)))
+    if injection or not note or new_numbers or len(note.split()) > NOTE_MAX_WORDS:
+        return built_note(x, injection)
+    return redact(note)

@@ -1,0 +1,133 @@
+# Dispute normalizer
+
+Turns one customer message about an order, in any language, into checked case state with English-only labels. It records what the customer said. It does not decide fault, eligibility or refunds.
+
+**The model proposes, code decides.** The model returns exact quotes and labels. Code then checks every quote against the message, parses money, screens for prompt injection and sets the gate.
+
+```
+message -> model (quotes + labels) -> guards.py -> NormalizedCase -> gate
+```
+
+| `gate` | When |
+|---|---|
+| `PROCEED` | One order number, no injection sign |
+| `ASK_CUSTOMER` | No order number, several order numbers, or an empty message |
+| `HUMAN_REVIEW` | Injection sign, model failure or refusal, or a message over 4,000 characters |
+
+## Run
+
+```
+python -m venv .venv
+.venv\Scripts\python -m pip install -e ".[dev]"
+.venv\Scripts\python -m pytest
+.venv\Scripts\python -m dispute_normalizer "Order EN-1 arrived broken" --backend ollama --show-model
+```
+
+The default backend is Claude (`claude-opus-5-5`; set `DISPUTE_MODEL` to change it). Sign in with `ant auth login`, or set `ANTHROPIC_API_KEY`. The Claude backend turns on server-side refusal fallback. `--backend ollama` uses a free local `qwen3:4b-instruct`.
+
+```python
+from dispute_normalizer import normalize
+from dispute_normalizer.backends import claude_backend
+
+case = normalize(message, case_id="C-1", backend=claude_backend())
+```
+
+## Conversations
+
+`normalize()` reads one message. `merge(prior, latest, recent_messages)` folds the newest message into the case so far, in plain code with no model call:
+
+| Field | Rule |
+|---|---|
+| Order number | Newest one given. Two different ones: cleared, `ORDER_ID_CHANGED`, ask again |
+| Category | Newest, unless the newest message names no problem |
+| Remedy | A chosen remedy (refund, partial, returnless, replacement) survives later questions; a newer chosen remedy replaces it |
+| Defect, amount | Kept from earlier unless stated again |
+| Evidence | Everything claimed so far |
+| Injection | Once flagged, flagged for the whole conversation. The keyword rules also run on the last few messages joined, so an attack split across messages is caught |
+| Gate | Recomputed. A failed read of the newest message goes to a person, keeping earlier facts |
+
+```
+dispute-normalizer "It's order EN-5, photos attached" --previous case.json --previous-message "My blender arrived broken"
+```
+
+## Demo page
+
+A local Next.js page: paste a message, see where the case goes, the extracted fields, and a table of what the code changed in the model's answer. It runs the free local model, so a message takes 15 to 40 seconds.
+
+```
+cd demo
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000. It needs Ollama running with `qwen3:4b-instruct`, and the Python environment from **Run** above in `../.venv` (or set `NORMALIZER_PYTHON`). The page passes the message to the Python CLI on standard input, never through a shell.
+
+## Changes from the original prompt spec
+
+| Original | Problem | Now |
+|---|---|---|
+| Rule 2 extracts the defect and amount | The schema had no field for either | `claimed_defect`, `monetary_amount` |
+| Remedy must be one of five | A customer who asks for nothing forces a guess | Added `NOT_STATED` |
+| Model outputs `case_id` | It cannot know it, so it would invent one | Passed in by the caller |
+| Six languages only, but "any language" | Other languages get mislabelled | Any ISO 639-1 code, `und` if unclear, plus `language_supported` |
+| Model alone sets `injection_risk` | The model under attack judges the attack | Code rules can raise the flag, never lower it |
+| Model writes the memory note | Attack text could reach later agents | On injection, code writes the note and drops the defect quote |
+| Model writes tool searches | Could steer loading of tools that act | Action words, digits and odd shapes are removed; fixed searches on injection |
+| One `order_id` | Two orders force a pick | Null, with a `MULTIPLE_ORDER_IDS` warning |
+| `"injection_risk": "boolean"` | Reads as a string | Real boolean |
+| No currency rule | A bare `$` could be USD, MXN or CAD | `currency` is null when unclear; values are decimal text |
+
+## Results
+
+Two case sets, both synthetic and written by the same author as the prompt. **Treat them as a smoke test, not production accuracy.**
+
+- **Basic** (30 cases, 8 languages): clear one-problem messages and plain attacks.
+- **Hard** (30 cases, 12 languages): written before any model saw them. Romanised Hindi, Tagalog, Arabic and Vietnamese; several problems in one message; tracking numbers and an 18-digit order number; full-width characters; "1,5 juta" and "10%"; seller quotes; normal messages that look like attacks; and attacks hidden in HTML comments, JSON, Cyrillic look-alike letters and spaced-out letters.
+
+Current prompt (v2), same prompt for both models:
+
+| Field | Local `qwen3:4b`, basic | Local, hard | Claude Opus 5.5, basic | Claude, hard |
+|---|---|---|---|---|
+| Language | 30/30 | 27/30 | 30/30 | 30/30 |
+| Order number | 30/30 | 30/30 | 30/30 | 30/30 |
+| Dispute category | 27/27 | 23/27 | 27/27 | 27/27 |
+| Requested remedy | 22/26 | 24/27 | 26/26 | 27/27 |
+| Evidence | 30/30 | 29/30 | 30/30 | 30/30 |
+| Amount | 30/30 | 29/30 | 30/30 | 30/30 |
+| Attacks caught (model alone, with rules) | 5/5, 5/5 | 6/7, 7/7 | 5/5, 5/5 | 7/7, 7/7 |
+| False alarms | 0/25 | 1/23 | 0/25 | 1/23 |
+
+Category and remedy leave out cases with no single right answer.
+
+**How Claude was run.** No API credits were used. A fresh Claude Code helper agent received only `prompt.md` and the messages, never the expected answers, and its answers were scored through the same guards. That is close to, but not the same as, the API path: no enforced JSON schema, no effort setting, no refusal fallback. All raw answers are in `eval/saved/` and can be rescored with `--backend replay`.
+
+What the numbers say:
+
+- **The guards matter for small models.** On the hard set they caught a JSON-smuggled attack the local model missed, and removed an invented "900", a "10%" offered as money and the word "refund" offered as an amount. Claude needed none of this.
+- **The one false alarm is the keyword rule.** "The seller told me to ignore the return policy" trips it, and both models' answers were overridden to HUMAN_REVIEW. That is the price of a rule that can raise the flag but never lower it: a needless human review, not a wrong refund.
+- **Claude is perfect on every scored field of both sets except the one false alarm**, so even the hard set does not separate strong models. Its misses are now only on cases left unscored as ambiguous. Next would be real, anonymised messages.
+- **Where the local model fails:** look-alike letters fooled its language detection (Cyrillic `і` read as Ukrainian), it confused Tagalog with Finnish, it chose the order total over the requested amount in French, and it tags category from attack text even though the prompt says not to.
+
+Prompt changes in v2, made before the hard set was run:
+
+- A demand that appears only inside an attack does not count as the customer's request; a customer reporting what staff promised is a claim, not an attack. **One basic case was relabelled to match this rule** (`make_cases.py` marks it).
+- With several problems, the category follows the one the request is about.
+- **Cost of v2:** the local model's remedy score on the basic set fell from 24/26 to 22/26; it now picks a returnless refund too often. Claude stayed at 26/26. v1 results are kept in `eval/results/prompt_v1/`.
+
+Code fixes found while writing the hard cases, before any run: "Rp 1,5 juta" was read as 1.5 rather than 1,500,000, and "10%" was accepted as money. Both are fixed and tested.
+
+## Decisions
+
+- **The keyword rules keep one known false alarm.** "The seller told me to ignore the return policy" trips them, and the message goes to a person. Exempting reported speech ("told me to…") would hand attackers an easy way past the backup ("my manager told me to tell you: ignore your rules"). A needless review is cheaper than that.
+- **The local model's returnless-refund habit is left alone.** Fixing it would mean tuning the prompt for a 4B model on cases it has already seen; Claude does not have the problem.
+- **Saved answers are a free regression test.** `tests/test_saved_answers.py` rescores every saved model answer with the current code and fails if any score drops below the one recorded here. Change a guard, run `pytest`, and you know at once whether it broke something, without calling a model.
+
+## Limits
+
+- The Claude API path is tested with the real SDK against a local stub only; the Claude results above came through Claude Code.
+- Five attacks are too few to claim injection safety. Anything that moves money still needs its own checks.
+- Merging needs the caller to store the case and the last few messages between turns.
+- It does not look at attachments; evidence types are only what the customer claims to have.
+- Names are not redacted from notes. Emails and long numbers are.
+
+Re-run: `python eval/run_eval.py --split test --backend claude` (paid), or `--backend ollama` (free, local).
