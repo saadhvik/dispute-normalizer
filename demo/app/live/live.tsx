@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { WRAP } from "@/lib/site";
 import { GATES, SAMPLES } from "@/lib/explain";
 import type { Result } from "@/lib/types";
-import { ResultView } from "./result-view";
+import { ResultView } from "@/components/result-view";
 
 export function LiveDemo() {
   const [message, setMessage] = useState(SAMPLES[0].text);
@@ -42,20 +43,11 @@ export function LiveDemo() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8">
-      <header className="mb-8 max-w-3xl">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Dispute normalizer</h1>
-        <p className="mt-2 text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
-          Paste a customer message in any language. A model proposes structured fields, then code checks every quote
-          against the message, screens for manipulation and decides where the case goes next.
-        </p>
-      </header>
-
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className={`${WRAP} grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
         <section aria-labelledby="input-heading" className="flex flex-col gap-4">
           <h2 id="input-heading" className="sr-only">Customer message</h2>
           <div>
-            <p id="samples-label" className="mb-2 text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            <p id="samples-label" className="mb-2 text-sm font-medium text-ink">
               Try a sample
             </p>
             <div role="group" aria-labelledby="samples-label" className="flex flex-wrap gap-2">
@@ -65,7 +57,7 @@ export function LiveDemo() {
                   type="button"
                   onClick={() => setMessage(s.text)}
                   aria-pressed={message === s.text}
-                  className="min-h-9 rounded-full border border-neutral-300 px-3 text-sm transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-pressed:border-neutral-900 aria-pressed:bg-neutral-900 aria-pressed:text-white dark:border-neutral-700 dark:hover:bg-neutral-800 dark:aria-pressed:border-neutral-100 dark:aria-pressed:bg-neutral-100 dark:aria-pressed:text-neutral-900"
+                  className="min-h-11 rounded-sm border border-control px-3 text-[15px] font-medium transition-colors hover:bg-sunken aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg"
                 >
                   {s.label}
                 </button>
@@ -73,7 +65,7 @@ export function LiveDemo() {
             </div>
           </div>
 
-          <label htmlFor="message" className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+          <label htmlFor="message" className="text-sm font-medium text-ink">
             Customer message
           </label>
           <textarea
@@ -82,18 +74,18 @@ export function LiveDemo() {
             onChange={(e) => setMessage(e.target.value)}
             rows={7}
             maxLength={10000}
-            className="w-full resize-y rounded-lg border border-neutral-500 bg-white p-3 text-base leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-neutral-500 dark:bg-neutral-900"
+            className="w-full resize-y rounded-sm border-2 border-rule bg-surface p-4 text-lg leading-relaxed"
           />
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={run}
               disabled={busy || !message.trim()}
-              className="min-h-11 rounded-lg bg-neutral-900 px-5 font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-900"
+              className="min-h-12 rounded-sm bg-field px-6 text-lg font-bold text-on-field transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy ? "Running…" : "Normalize"}
             </button>
-            <p className="text-sm text-neutral-600 dark:text-neutral-400">
+            <p className="text-sm text-soft">
               {busy ? `Local model working, ${elapsed}s (usually 15–40s, longer the first time)` : "Local qwen3:4b via Ollama · free"}
             </p>
           </div>
@@ -106,18 +98,17 @@ export function LiveDemo() {
             {busy ? "Running the model." : result ? `Done. Next step: ${GATES[result.case.gate].label}.` : ""}
           </p>
           {error && (
-            <p role="alert" className="rounded-lg border border-rose-600/30 bg-rose-50 p-4 text-rose-950 dark:bg-rose-950/40 dark:text-rose-100">
+            <p role="alert" className="bg-stop-bg p-4 text-ink">
               {error}
             </p>
           )}
           {!result && !error && (
-            <div className="flex h-full min-h-60 items-center justify-center rounded-lg border border-dashed border-neutral-300 p-6 text-center text-neutral-500 dark:border-neutral-700">
+            <div className="flex h-full min-h-60 items-center justify-center border-2 border-dashed border-control p-6 text-center text-soft">
               {busy ? "Waiting for the model…" : "The result appears here."}
             </div>
           )}
           {result && <ResultView result={result} />}
         </section>
       </div>
-    </main>
   );
 }

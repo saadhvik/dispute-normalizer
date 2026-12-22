@@ -31,4 +31,6 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run lint
+      # The browser checks must give the same answers as Python.
+      - run: npm test
       - run: npm run build

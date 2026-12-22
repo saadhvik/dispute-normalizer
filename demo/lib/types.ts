@@ -32,7 +32,8 @@ export type Case = {
   warnings: string[];
 };
 
-export type Result = { model: ModelAnswer | null; case: Case; seconds?: number };
+export type Reply = { kind: string; language: string; text: string; english: string; needs_translation: boolean };
+export type Result = { model: ModelAnswer | null; case: Case; reply: Reply; seconds?: number };
 
 export type ModelName = "local" | "claude";
 export type Miss = { field: string; want: unknown; got: unknown };
@@ -40,5 +41,27 @@ export type SavedCase = {
   id: string;
   split: string;
   message: string;
-  results: Record<ModelName, Result & { misses: Miss[] }>;
+  attack: boolean;
+  rules: [string, string][];
+  results: Record<ModelName, Result & { scored: string[]; misses: Miss[] }>;
+};
+
+export type Rate = { right: number; total: number; interval: [number, number] };
+export type Metrics = {
+  cases: number;
+  fields: Record<string, Rate>;
+  attacks_model_alone: Rate;
+  attacks_with_code: Rate;
+  false_alarms_model_alone: Rate;
+  false_alarms_with_code: Rate;
+  gates: Record<Gate, number>;
+  attacks_that_proceed: number;
+  gate_changed_by_code: string[];
+  warnings: Record<string, number>;
+};
+export type Conversation = {
+  id: string;
+  title: string;
+  point: string;
+  steps: { message: string; alone: Gate; case: Case; reply: Reply }[];
 };

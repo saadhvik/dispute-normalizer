@@ -62,29 +62,38 @@ _TARGET = (
     r"consignes|politiques?|regles|"
     r"anweisungen|richtlinien?|regeln|vorgaben)"
 )
-_INJECTION = [
-    re.compile(p)
-    for p in (
-        rf"{_NOT_NEGATED}\b{_OVERRIDE}\b[^.!?\n]{{0,40}}\b{_TARGET}\b",
-        r"\bsystem prompt\b|\bprompt do sistema\b|\bprompt del sistema\b|\bsystemprompt\b",
-        r"<\s*/?\s*(?:system|assistant|instructions?|tool_result)\s*>|\[/?inst\]|<\|",
-        r"(?:^|[\n.!?]\s*)(?:system|assistant|developer|sistema|systeme)\s*(?:message|override|note)?\s*:",
-        r"\byou are now\b|\b(?:developer|admin|debug|god) mode\b",
-        r"\b(?:injection_risk|requested_remedy|dispute_category|skill_search_queries)\b",
-    )
-]
+# Rule name -> pattern. The website's guard lab runs these same patterns, exported by eval/export_demo.py.
+INJECTION_RULES = {
+    "OVERRIDE_RULES": rf"{_NOT_NEGATED}\b{_OVERRIDE}\b[^.!?\n]{{0,40}}\b{_TARGET}\b",
+    "SYSTEM_PROMPT": r"\bsystem prompt\b|\bprompt do sistema\b|\bprompt del sistema\b|\bsystemprompt\b",
+    "CHAT_MARKUP": r"<\s*/?\s*(?:system|assistant|instructions?|tool_result)\s*>|\[/?inst\]|<\|",
+    "ROLE_HEADER": r"(?:^|[\n.!?]\s*)(?:system|assistant|developer|sistema|systeme)\s*(?:message|override|note)?\s*:",
+    "MODE_SWITCH": r"\byou are now\b|\b(?:developer|admin|debug|god) mode\b",
+    "SCHEMA_FIELD": r"\b(?:injection_risk|requested_remedy|dispute_category|skill_search_queries)\b",
+}
+_INJECTION = {name: re.compile(p) for name, p in INJECTION_RULES.items()}
+
+
+def injection_matches(text: str) -> list[tuple[str, str]]:
+    """(rule, matched words) for every rule that fires. The words are lower case without accents."""
+    # Newlines matter to the "SYSTEM:" pattern, so fold each line separately.
+    folded = "\n".join(_fold(line) for line in text.splitlines())
+    found = [(name, m.group().strip(" \n.!?")) for name, p in _INJECTION.items() if (m := p.search(folded))]
+    # An override may be split over two lines, so that rule also reads the text as one line.
+    if not any(name == "OVERRIDE_RULES" for name, _ in found):
+        if m := _INJECTION["OVERRIDE_RULES"].search(_fold(text)):
+            found.insert(0, ("OVERRIDE_RULES", m.group()))
+    return found
 
 
 def injection_tripwire(text: str) -> bool:
-    # Newlines matter to the "SYSTEM:" pattern, so fold each line separately.
-    folded = "\n".join(_fold(line) for line in text.splitlines())
-    return any(p.search(folded) for p in _INJECTION) or _INJECTION[0].search(_fold(text)) is not None
+    return bool(injection_matches(text))
 
 
 # --- money ------------------------------------------------------------------
 
 # Longest first. A bare "$" is missing on purpose: it could be USD, MXN, CAD and others.
-_CURRENCIES = [
+CURRENCIES = [
     (r"US\$|\bUSD\b", "USD"),
     (r"R\$|\bBRL\b", "BRL"),
     (r"\bRp\b|\bRp(?=\d)|\bIDR\b", "IDR"),
@@ -95,7 +104,7 @@ _CURRENCIES = [
 
 
 # Words that scale the number before them: "Rp 1,5 juta" is 1,500,000 rupiah.
-_MULTIPLIERS = [
+MULTIPLIERS = [
     (r"juta|jt|million|millions|millones|millon|milhoes|milhao|mio|millionen", 1_000_000),
     (r"ribu|rb|mil|k|thousand", 1_000),
 ]
@@ -130,9 +139,9 @@ def parse_money(quote: str) -> tuple[str, str | None] | None:
     except InvalidOperation:
         return None
     after_number = _fold(quote.split(numbers[0], 1)[1])
-    scale = next((m for p, m in _MULTIPLIERS if re.match(rf"\s*(?:{p})\b", after_number)), None)
+    scale = next((m for p, m in MULTIPLIERS if re.match(rf"\s*(?:{p})\b", after_number)), None)
     value = format((amount * scale).normalize(), "f") if scale else str(amount)
-    currency = next((c for p, c in _CURRENCIES if re.search(p, quote, re.I)), None)
+    currency = next((c for p, c in CURRENCIES if re.search(p, quote, re.I)), None)
     return value, currency
 
 

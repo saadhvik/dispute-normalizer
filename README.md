@@ -50,11 +50,26 @@ case = normalize(message, case_id="C-1", backend=claude_backend())
 dispute-normalizer "It's order EN-5, photos attached" --previous case.json --previous-message "My blender arrived broken"
 ```
 
-## Demo page
+## Draft replies
 
-A local Next.js page: paste a message, see where the case goes, the extracted fields, and a table of what the code changed in the model's answer. It runs the free local model, so a message usually takes 15 to 40 seconds. The first one took over a minute while the model loaded.
+`draft_reply(case)` picks the next message to the customer: received, which order number, which of these orders, or "a person will read this". The text comes from fixed templates in English, Spanish, Portuguese, Indonesian, French and German, with no model call. A draft never promises a refund and never tells a possible attacker what was noticed. Other languages get the English text marked `needs_translation`. **Native speakers have not reviewed the translations**, so a person should read a draft before sending it.
 
-![Demo page: a message naming two orders goes to "Ask the customer"](docs/demo.jpg)
+```
+python -m dispute_normalizer "Llegó roto" --backend ollama --draft-reply
+```
+
+## Website
+
+![Home page: a Spanish message drawn as a shipping label, with its decision](docs/site.jpg)
+
+| Page | What it is for |
+|---|---|
+| Case queue | All 60 test messages with both models' answers, a draft reply, and every mistake marked |
+| Guard lab | Type anything and run the real checks in the browser. Nothing is sent anywhere |
+| Conversations | How a case changes message by message, from real local-model runs |
+| Results | Scores with 95% intervals, with and without the code, and a link to every mistake |
+| Decisions | What was chosen, what it cost and what comes next. See also the [product brief](docs/PRODUCT.md) |
+| Live model | Your own message through the local model. Only on your own computer |
 
 ```
 cd demo
@@ -62,9 +77,11 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. It needs Ollama running with `qwen3:4b-instruct`, and the Python environment from **Run** above in `../.venv` (or set `NORMALIZER_PYTHON`). The page passes the message to the Python CLI on standard input, never through a shell. The server listens on this computer only.
+Then open http://localhost:3000. The live page needs Ollama running with `qwen3:4b-instruct`, and the Python environment from **Run** above in `../.venv` (or set `NORMALIZER_PYTHON`). It passes the message to the Python CLI on standard input, never through a shell. The server listens on this computer only. A message usually takes 15 to 40 seconds, longer the first time.
 
-On a web host the page switches to saved answers, because the host cannot run the local model: all 60 scored messages, both models, and where each answer was wrong. `python eval/export_demo.py` rebuilds that data, and a test fails if it is out of date. To see that version locally, set `SAVED_ONLY=1`.
+On a web host the live page is switched off, because the host cannot run the local model. Set `SAVED_ONLY=1` to see that version locally. To host it on Vercel, set the root directory to `demo`. No keys are needed.
+
+**One set of rules.** The guard lab does not have its own copy of the patterns. `python eval/export_demo.py` writes them, and every number on the site, from the Python code and the saved answers. `npm test` checks that the browser gives the same result as Python on every test message, and `pytest` fails if the exported files are out of date.
 
 ## Changes from the original prompt spec
 
@@ -107,6 +124,7 @@ Category and remedy leave out cases with no single right answer.
 
 What the numbers say:
 
+- **The keyword rules alone are weak.** They catch 4 of the 12 attacks. The model is the first line; the rules are there because an attack that fools the model cannot switch them off.
 - **The guards matter for small models.** On the hard set they caught a JSON-smuggled attack the local model missed, and removed an invented "900", a "10%" offered as money and the word "refund" offered as an amount. Claude needed none of this.
 - **The one false alarm is the keyword rule.** "The seller told me to ignore the return policy" trips it, and both models' answers were overridden to HUMAN_REVIEW. That is the price of a rule that can raise the flag but never lower it: a needless human review, not a wrong refund.
 - **Claude is perfect on every scored field of both sets except the one false alarm**, so even the hard set does not separate strong models. Its misses are now only on cases left unscored as ambiguous. Next would be real, anonymised messages.
@@ -137,6 +155,7 @@ Fixes from a later code review, each with a test that failed first:
 
 - The Claude API path is tested with the real SDK against a local stub only; the Claude results above came through Claude Code.
 - Five attacks are too few to claim injection safety. Anything that moves money still needs its own checks.
+- Merging trusts the newest category, so one misread message can replace a right one. The third saved conversation on the website shows this happening.
 - Merging needs the caller to store the case and the last few messages between turns.
 - It does not look at attachments; evidence types are only what the customer claims to have.
 - Names are not redacted from notes. Emails and long numbers are.

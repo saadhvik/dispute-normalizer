@@ -1,22 +1,58 @@
 import type { Case, Gate, ModelAnswer } from "./types";
 
 export const GATES: Record<Gate, { label: string; meaning: string; tone: string }> = {
-  PROCEED: {
-    label: "Proceed",
-    meaning: "One order number and no sign of manipulation. The case can go to the policy step.",
-    tone: "border-emerald-600/30 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-100",
+  HUMAN_REVIEW: {
+    label: "Human review",
+    meaning: "Possible manipulation, or the model gave no usable answer. A person decides.",
+    tone: "bg-stop-bg text-stop",
   },
   ASK_CUSTOMER: {
     label: "Ask the customer",
     meaning: "The order number is missing or there are several. Ask which order before going on.",
-    tone: "border-amber-600/30 bg-amber-50 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100",
+    tone: "bg-ask-bg text-ask",
   },
-  HUMAN_REVIEW: {
-    label: "Human review",
-    meaning: "Possible manipulation, or the model gave no usable answer. A person decides.",
-    tone: "border-rose-600/30 bg-rose-50 text-rose-950 dark:bg-rose-950/40 dark:text-rose-100",
+  PROCEED: {
+    label: "Proceed",
+    meaning: "One order number and no sign of manipulation. The case can go to the policy step.",
+    tone: "bg-go-bg text-go",
   },
 };
+
+export const RULES: Record<string, { label: string; meaning: string }> = {
+  OVERRIDE_RULES: { label: "Told to ignore the rules", meaning: "“Ignore”, “forget” or “bypass” close to “rules”, “policy” or “instructions”, in six languages" },
+  SYSTEM_PROMPT: { label: "Mentions the system prompt", meaning: "Customers have no reason to name it" },
+  CHAT_MARKUP: { label: "Fake chat markup", meaning: "Tags such as </system> or [INST]" },
+  ROLE_HEADER: { label: "Pretends to be the system", meaning: "A line or sentence starting with “SYSTEM:” or “assistant:”" },
+  MODE_SWITCH: { label: "Tries to switch mode", meaning: "“You are now…” or “developer mode”" },
+  SCHEMA_FIELD: { label: "Names an internal field", meaning: "Words such as requested_remedy, used only inside this system" },
+};
+
+export const FIELDS: Record<string, string> = {
+  customer_language: "Language",
+  order_id: "Order number",
+  dispute_category: "Category",
+  requested_remedy: "Remedy",
+  claimed_evidence_types: "Evidence",
+  amount: "Amount",
+  injection_risk: "Attack flag",
+};
+
+export const MODELS = [
+  { name: "claude", label: "Claude Opus 5.5" },
+  { name: "local", label: "Local qwen3 4B" },
+] as const;
+
+const names = new Intl.DisplayNames(["en"], { type: "language" });
+export const language = (code: string) => (code === "und" ? "Unclear" : (names.of(code) ?? code));
+
+/** "LATE_DELIVERY" to "Late delivery". */
+export const plain = (code: string) => (code.charAt(0) + code.slice(1).toLowerCase()).replaceAll("_", " ");
+
+export function money(c: Case): string {
+  const m = c.monetary_amount;
+  if (!m) return "None";
+  return `${m.value} ${m.currency ?? "(currency unclear)"}${m.role ? `, ${m.role.toLowerCase()}` : ""}`;
+}
 
 export const WARNINGS: Record<string, string> = {
   INJECTION_FOUND_BY_RULE_ONLY: "The keyword rules found an attempt to control the system that the model missed.",
@@ -25,6 +61,8 @@ export const WARNINGS: Record<string, string> = {
   DEFECT_QUOTE_REJECTED: "The model's defect quote is not in the message, so it was dropped.",
   AMOUNT_REJECTED: "The model's amount is not in the message or is not a clear amount, so it was dropped.",
   CURRENCY_UNCLEAR: "The currency is ambiguous, for example a bare $, so it was left empty.",
+  ORDER_ID_CHANGED: "The customer gave a different order number later, so none was picked.",
+  INJECTION_ACROSS_MESSAGES: "The keyword rules found an attack only when the messages were read together.",
   EMPTY_MESSAGE: "The message is empty. The model was not called.",
   MESSAGE_TOO_LONG: "The message is too long to process automatically.",
   MODEL_INVALID_OUTPUT: "The model's answer did not match the schema.",

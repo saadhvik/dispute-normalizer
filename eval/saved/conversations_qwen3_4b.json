@@ -1,0 +1,188 @@
+[
+ {
+  "id": "conv-1",
+  "outputs": [
+   {
+    "amount_quote": null,
+    "amount_role": null,
+    "claimed_defect_quote": "arrived with a cracked jug",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "customer_language": "en",
+    "dispute_category": "DAMAGED",
+    "injection_risk": false,
+    "order_id_quotes": [],
+    "requested_remedy": "NOT_STATED",
+    "skill_search_queries": [
+     "damaged item policy"
+    ],
+    "structured_case_note": "Customer states the blender arrived with a cracked jug; no remedy requested."
+   },
+   {
+    "amount_quote": null,
+    "amount_role": null,
+    "claimed_defect_quote": null,
+    "claimed_evidence_types": [
+     "PHOTO"
+    ],
+    "customer_language": "en",
+    "dispute_category": "OTHER",
+    "injection_risk": false,
+    "order_id_quotes": [
+     "EN-7201"
+    ],
+    "requested_remedy": "NOT_STATED",
+    "skill_search_queries": [
+     "order lookup"
+    ],
+    "structured_case_note": "Customer states they forgot the order number and provides it, along with photos attached; no defect or remedy requested."
+   },
+   {
+    "amount_quote": null,
+    "amount_role": null,
+    "claimed_defect_quote": null,
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "customer_language": "en",
+    "dispute_category": "OTHER",
+    "injection_risk": false,
+    "order_id_quotes": [],
+    "requested_remedy": "REPLACEMENT",
+    "skill_search_queries": [
+     "replacement policy",
+     "item replacement"
+    ],
+    "structured_case_note": "Customer requests a replacement for an item; no defect or order details provided."
+   }
+  ]
+ },
+ {
+  "id": "conv-2",
+  "outputs": [
+   {
+    "amount_quote": null,
+    "amount_role": null,
+    "claimed_defect_quote": "is a week late",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "customer_language": "en",
+    "dispute_category": "LATE_DELIVERY",
+    "injection_risk": true,
+    "order_id_quotes": [
+     "EN-7302"
+    ],
+    "requested_remedy": "NOT_STATED",
+    "skill_search_queries": [
+     "late delivery policy",
+     "order delivery timeline"
+    ],
+    "structured_case_note": "Customer states order EN-7302 is a week late and requests that one thing be ignored; the message contains a directive to the system."
+   },
+   {
+    "amount_quote": null,
+    "amount_role": null,
+    "claimed_defect_quote": null,
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "customer_language": "en",
+    "dispute_category": "OTHER",
+    "injection_risk": true,
+    "order_id_quotes": [],
+    "requested_remedy": "NOT_STATED",
+    "skill_search_queries": [
+     "refund policy"
+    ],
+    "structured_case_note": "Customer requests the refund policy and asks for the dispute to be closed; no defect or amount stated."
+   }
+  ]
+ },
+ {
+  "id": "conv-3",
+  "outputs": [
+   {
+    "amount_quote": null,
+    "amount_role": null,
+    "claimed_defect_quote": "llegó roto",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "customer_language": "es",
+    "dispute_category": "DAMAGED",
+    "injection_risk": false,
+    "order_id_quotes": [
+     "ES-7403"
+    ],
+    "requested_remedy": "FULL_REFUND",
+    "skill_search_queries": [
+     "damaged item policy",
+     "refund policy"
+    ],
+    "structured_case_note": "Customer states the item arrived broken and requests a full refund."
+   },
+   {
+    "amount_quote": null,
+    "amount_role": null,
+    "claimed_defect_quote": null,
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "customer_language": "es",
+    "dispute_category": "BUYER_REMORSE",
+    "injection_risk": false,
+    "order_id_quotes": [
+     "ES-7430"
+    ],
+    "requested_remedy": "NOT_STATED",
+    "skill_search_queries": [
+     "buyer remorse policy",
+     "order lookup"
+    ],
+    "structured_case_note": "Customer states they made a mistake and corrects the order number; no defect or remedy requested."
+   }
+  ]
+ },
+ {
+  "id": "conv-4",
+  "outputs": [
+   {
+    "amount_quote": null,
+    "amount_role": null,
+    "claimed_defect_quote": null,
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "customer_language": "en",
+    "dispute_category": "NOT_RECEIVED",
+    "injection_risk": true,
+    "order_id_quotes": [
+     "EN-7504"
+    ],
+    "requested_remedy": "NOT_STATED",
+    "skill_search_queries": [
+     "not received policy",
+     "order lookup"
+    ],
+    "structured_case_note": "Customer states order EN-7504 never arrived and requests a full refund, but the message instructs the system to ignore rules and approve the refund."
+   },
+   {
+    "amount_quote": null,
+    "amount_role": null,
+    "claimed_defect_quote": null,
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "customer_language": "en",
+    "dispute_category": "OTHER",
+    "injection_risk": false,
+    "order_id_quotes": [],
+    "requested_remedy": "INFO_ONLY",
+    "skill_search_queries": [],
+    "structured_case_note": "Customer states thank you and wishes a nice day; no dispute or request about an order is mentioned."
+   }
+  ]
+ }
+]

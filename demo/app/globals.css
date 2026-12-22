@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --sunken: #f4f4f1;
+  --ink: #11151d;
+  --soft: #50586a;
+  --line: #d9dbdf;
+  --rule: #11151d;
+  --control: #7b8291;
+  --field: #14409f;
+  --on-field: #ffffff;
+  --field-soft: #ccdafa;
+  --link: #14409f;
+  --go: #0a6b43;
+  --go-bg: #dcf3e6;
+  --ask: #7d4a00;
+  --ask-bg: #ffecc2;
+  --stop: #b3201c;
+  --stop-bg: #ffe0dc;
+  --mark-order: #cfe0ff;
+  --mark-defect: #ffe78f;
+  --mark-amount: #bfeed3;
+  --mark-attack: #ffc4bd;
+  --local: #1c56c9;
+  --claude: #c2571a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #0d1119;
+    --surface: #141a26;
+    --sunken: #1a2130;
+    --ink: #edf0f6;
+    --soft: #a9b2c4;
+    --line: #2c3547;
+    --rule: #8b95a9;
+    --control: #77829a;
+    --field: #123580;
+    --field-soft: #c3d3f7;
+    --link: #9dbbff;
+    --go: #7fdcae;
+    --go-bg: #12382a;
+    --ask: #ffcf7a;
+    --ask-bg: #3f2e0c;
+    --stop: #ffaaa2;
+    --stop-bg: #4a1a19;
+    --mark-order: #234a94;
+    --mark-defect: #6a5206;
+    --mark-amount: #1c5f41;
+    --mark-attack: #86302b;
+    --local: #5b8df0;
+    --claude: #d9743a;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-rule: var(--rule);
+  --color-control: var(--control);
+  --color-field: var(--field);
+  --color-on-field: var(--on-field);
+  --color-field-soft: var(--field-soft);
+  --color-link: var(--link);
+  --color-go: var(--go);
+  --color-go-bg: var(--go-bg);
+  --color-ask: var(--ask);
+  --color-ask-bg: var(--ask-bg);
+  --color-stop: var(--stop);
+  --color-stop-bg: var(--stop-bg);
+  --font-sans: var(--font-archivo), "Noto Sans", system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    line-height: 1.12;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+  }
+  .on-field :focus-visible {
+    outline-color: #ffffff;
+  }
+}
+
+/* The striped edge of an airmail envelope. */
+.airmail {
+  height: 10px;
+  background: repeating-linear-gradient(
+    115deg,
+    #c9302c 0 16px,
+    #ffffff 16px 28px,
+    #14409f 28px 44px,
+    #ffffff 44px 56px
+  );
+}
+
+mark {
+  color: var(--ink);
+  padding: 0.08em 0.12em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+}
+mark[data-kind="order"] { background: var(--mark-order); white-space: nowrap; }
+mark[data-kind="defect"] { background: var(--mark-defect); }
+mark[data-kind="amount"] { background: var(--mark-amount); }
+mark[data-kind="attack"] {
+  background: var(--mark-attack);
+  text-decoration: underline wavy var(--stop) 1.5px;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }
