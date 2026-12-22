@@ -60,7 +60,7 @@ python -m dispute_normalizer "Llegó roto" --backend ollama --draft-reply
 
 ## Website
 
-![Home page: a Spanish message drawn as a shipping label, with its decision](docs/site.jpg)
+![Home page: a customer message with its order number, defect and amount highlighted, beside the finished case](docs/site.jpg)
 
 | Page | What it is for |
 |---|---|
