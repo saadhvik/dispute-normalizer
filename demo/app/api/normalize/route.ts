@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import path from "node:path";
+import { savedOnly } from "@/lib/mode";
 
 const MAX_CHARS = 10_000;
 const TIMEOUT_MS = 180_000;
@@ -44,6 +45,7 @@ function runNormalizer(message: string): Promise<{ code: number | null; stdout: 
 }
 
 export async function POST(request: Request) {
+  if (savedOnly) return Response.json({ error: "The public demo shows saved answers only." }, { status: 404 });
   // A page on another site can post plain text here without asking, but not JSON.
   if (!request.headers.get("content-type")?.startsWith("application/json")) {
     return Response.json({ error: "Send JSON." }, { status: 415 });

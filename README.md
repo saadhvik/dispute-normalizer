@@ -64,6 +64,8 @@ npm run dev
 
 Then open http://localhost:3000. It needs Ollama running with `qwen3:4b-instruct`, and the Python environment from **Run** above in `../.venv` (or set `NORMALIZER_PYTHON`). The page passes the message to the Python CLI on standard input, never through a shell. The server listens on this computer only.
 
+On a web host the page switches to saved answers, because the host cannot run the local model: all 60 scored messages, both models, and where each answer was wrong. `python eval/export_demo.py` rebuilds that data, and a test fails if it is out of date. To see that version locally, set `SAVED_ONLY=1`.
+
 ## Changes from the original prompt spec
 
 | Original | Problem | Now |

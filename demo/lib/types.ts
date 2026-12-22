@@ -32,4 +32,13 @@ export type Case = {
   warnings: string[];
 };
 
-export type Result = { model: ModelAnswer | null; case: Case; seconds: number };
+export type Result = { model: ModelAnswer | null; case: Case; seconds?: number };
+
+export type ModelName = "local" | "claude";
+export type Miss = { field: string; want: unknown; got: unknown };
+export type SavedCase = {
+  id: string;
+  split: string;
+  message: string;
+  results: Record<ModelName, Result & { misses: Miss[] }>;
+};

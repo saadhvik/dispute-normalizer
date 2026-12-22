@@ -54,3 +54,10 @@ def test_saved_answers_do_not_regress(saved_file, split):
     got = score(saved_file, split)
     below = {k: (got.get(k, 0), floor) for k, floor in FLOORS[(saved_file, split)].items() if got.get(k, 0) < floor}
     assert not below, f"scores fell below their floor (got, floor): {below}"
+
+
+def test_the_public_demo_shows_what_the_current_code_does(monkeypatch):
+    monkeypatch.syspath_prepend(str(EVAL))
+    import export_demo
+
+    assert export_demo.OUT.read_text(encoding="utf-8") == export_demo.build(), "run: python eval/export_demo.py"
