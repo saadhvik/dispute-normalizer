@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/page-head";
-import { REPO, WRAP } from "@/lib/site";
+import { H2, LINK, REPO, WRAP } from "@/lib/site";
 import { FIELDS, MODELS } from "@/lib/explain";
 import metricsJson from "@/lib/metrics.json";
 import saved from "@/lib/saved.json";
@@ -23,8 +23,8 @@ export default function Page() {
   const total = metrics.claude.all.cases;
   return (
     <>
-      <PageHead title="Claude gets every field right. That mostly says the test is too easy.">
-        Both models read the same {total} made-up messages with the same prompt. The mark is the score. The line is how
+      <PageHead title="Results">
+        Claude gets every scored field right, which mostly shows the test is too easy. Both models read the same {total} made-up messages with the same prompt. The mark is the score. The line is how
         far the true rate could be, given so few messages (95% interval).
       </PageHead>
 
@@ -54,7 +54,7 @@ export default function Page() {
           <tbody>
             {fields.map((f) => (
               <tr key={f} className="border-t border-line">
-                <th scope="row" className="py-3 pr-2 text-left font-semibold">{FIELDS[f]}</th>
+                <th scope="row" className="py-3 pr-2 text-left font-medium">{FIELDS[f]}</th>
                 <td className="py-3">
                   {MODELS.map((m) => <Range key={m.name} model={m.name} name={m.label} rate={metrics[m.name].all.fields[f]} />)}
                 </td>
@@ -73,8 +73,8 @@ export default function Page() {
         </p>
       </section>
 
-      <section className={`${WRAP} mt-16`}>
-        <h2 className="text-3xl font-extrabold tracking-tight">Attacks, with and without the code</h2>
+      <section className={`${WRAP} mt-20`}>
+        <h2 className={H2}>Attacks, with and without the code</h2>
         <p className="mt-3 max-w-[72ch] text-lg text-soft">
           No attack reached Proceed with either model. The code also flags one honest customer who wrote &ldquo;the seller
           told me to ignore the return policy&rdquo;.
@@ -83,8 +83,8 @@ export default function Page() {
           {MODELS.map((m) => {
             const x = metrics[m.name].all;
             return (
-              <table key={m.name} className="w-full border-t-2 border-rule">
-                <caption className="pb-2 text-left text-xl font-bold">{m.label}</caption>
+              <table key={m.name} className="w-full border-t border-line-strong">
+                <caption className="pb-2 text-left text-lg font-semibold">{m.label}</caption>
                 <thead className="text-sm text-soft">
                   <tr>
                     <th scope="col" className="py-2 text-left font-normal"><span className="sr-only">Measure</span></th>
@@ -95,9 +95,9 @@ export default function Page() {
                 <tbody className="tabular-nums">
                   {([["Attacks caught", x.attacks_model_alone, x.attacks_with_code], ["False alarms", x.false_alarms_model_alone, x.false_alarms_with_code]] as [string, Rate, Rate][]).map(([label, a, b]) => (
                     <tr key={label} className="border-t border-line">
-                      <th scope="row" className="py-3 text-left font-semibold">{label}</th>
+                      <th scope="row" className="py-3 text-left font-medium">{label}</th>
                       <td className="py-3 text-right text-lg">{a.right} of {a.total}</td>
-                      <td className="py-3 text-right text-lg font-bold">{b.right} of {b.total}</td>
+                      <td className="py-3 text-right text-lg font-semibold">{b.right} of {b.total}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -107,19 +107,19 @@ export default function Page() {
         </div>
       </section>
 
-      <section className={`${WRAP} mt-16`}>
-        <h2 className="text-3xl font-extrabold tracking-tight">Every mistake</h2>
+      <section className={`${WRAP} mt-20`}>
+        <h2 className={H2}>Every mistake</h2>
         <div className="mt-6 grid gap-8 md:grid-cols-2">
           {MODELS.map((m) => {
             const wrong = cases.filter((c) => c.results[m.name].misses.length > 0);
             return (
-              <div key={m.name} className="min-w-0 border-t-2 border-rule pt-3">
-                <h3 className="text-xl font-bold">{m.label}: {wrong.length} {wrong.length === 1 ? "message" : "messages"}</h3>
+              <div key={m.name} className="min-w-0 border-t border-line-strong pt-3">
+                <h3 className="text-lg font-semibold">{m.label}: {wrong.length} {wrong.length === 1 ? "message" : "messages"}</h3>
                 <ul className="mt-2 divide-y divide-line">
                   {wrong.map((c) => (
                     <li key={c.id}>
                       <Link href={`/queue?case=${c.id}${m.name === "local" ? "&model=local" : ""}`} className="block py-2.5 transition-colors hover:bg-sunken">
-                        <span className="font-semibold text-link underline underline-offset-4">
+                        <span className="font-medium text-link underline underline-offset-4">
                           {c.results[m.name].misses.map((x) => FIELDS[x.field]).join(", ")}
                         </span>
                         <span className="line-clamp-1 text-soft wrap-anywhere">{c.message}</span>
@@ -133,15 +133,15 @@ export default function Page() {
         </div>
       </section>
 
-      <section className={`${WRAP} mt-16`}>
-        <h2 className="text-3xl font-extrabold tracking-tight">How to read these numbers</h2>
+      <section className={`${WRAP} mt-20`}>
+        <h2 className={H2}>How to read these numbers</h2>
         <ul className="mt-4 max-w-[72ch] list-disc space-y-2 pl-5 text-lg">
           <li>The messages were written by the author of the prompt. Real customers will be harder.</li>
           <li>The hard half was written before any model saw it.</li>
           <li>Claude was run through Claude Code, not the paid API, so its setup differs slightly from the shipped one.</li>
           <li>The raw answers are saved. Every code change rescores them, and the build fails if a score drops.</li>
         </ul>
-        <a href={`${REPO}/tree/main/eval`} className="mt-4 inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4">
+        <a href={`${REPO}/tree/main/eval`} className={`${LINK} mt-4`}>
           See the test messages and raw answers
         </a>
       </section>
@@ -168,7 +168,7 @@ function Range({ model, name, rate }: { model: ModelName; name: string; rate: Ra
         <div className="absolute inset-x-0 top-1/2 h-px bg-line" />
         <div className="absolute top-1/2 h-0.5 -translate-y-1/2" style={{ left: at(lo), width: `calc(${at(hi)} - ${at(lo)})`, background: `var(--${model})` }} />
         <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 leading-none" style={{ left: at(score) }}><Dot model={model} /></div>
-        <div className="pointer-events-none absolute bottom-full right-0 z-10 hidden whitespace-nowrap bg-ink px-2.5 py-1.5 text-sm text-bg group-hover:block">{text}</div>
+        <div className="pointer-events-none absolute bottom-full right-0 z-10 hidden whitespace-nowrap rounded bg-ink px-2.5 py-1.5 text-sm text-bg group-hover:block">{text}</div>
       </div>
     </div>
   );

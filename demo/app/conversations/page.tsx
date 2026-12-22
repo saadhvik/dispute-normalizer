@@ -24,14 +24,14 @@ const facts = (c: Case): [string, string][] => [
 export default function Page() {
   return (
     <>
-      <PageHead title="A case grows with the conversation">
+      <PageHead title="Conversations">
         The model reads each message on its own. Plain code then folds it into the case so far, so the same messages
         always give the same result. These are saved runs of the free local model.
       </PageHead>
       <div className={`${WRAP} flex flex-col gap-16`}>
         {(conversations as unknown as Conversation[]).map((c) => (
-          <section key={c.id} aria-labelledby={c.id} className="border-t-2 border-rule pt-6">
-            <h2 id={c.id} className="text-2xl font-extrabold tracking-tight">{c.title}</h2>
+          <section key={c.id} aria-labelledby={c.id} className="border-t border-line-strong pt-8 first:border-0 first:pt-0">
+            <h2 id={c.id} className="text-2xl font-semibold tracking-[-0.015em]">{c.title}</h2>
             <p className="mt-2 max-w-[72ch] text-lg text-soft">{c.point}</p>
             <ol className="mt-6 grid gap-x-8 gap-y-10 lg:grid-flow-col lg:auto-cols-fr">
               {c.steps.map((s, i) => {
@@ -40,7 +40,7 @@ export default function Page() {
                 const fresh = s.case.warnings.filter((w) => !i || !c.steps[i - 1].case.warnings.includes(w));
                 return (
                   <li key={i} className="flex min-w-0 flex-col gap-4">
-                    <p lang={s.case.customer_language} className="relative rounded-lg rounded-bl-none bg-sunken px-4 py-3 text-lg lg:min-h-32">
+                    <p lang={s.case.customer_language} className="rounded-lg border border-line bg-sunken px-5 py-4 lg:min-h-32">
                       <span className="sr-only">Message {i + 1}: </span>
                       {s.message}
                     </p>
@@ -54,7 +54,7 @@ export default function Page() {
                           {now.map(([k, v]) => (
                             <div key={k} className="flex flex-wrap gap-x-2">
                               <dt className="text-soft">{k}</dt>
-                              <dd className="font-semibold wrap-anywhere">
+                              <dd className="font-medium wrap-anywhere">
                                 {before && before.get(k) !== "None" && <><s className="font-normal text-soft">{before.get(k)}</s> </>}
                                 {v}
                               </dd>

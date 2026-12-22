@@ -3,9 +3,11 @@ import { WRAP } from "@/lib/site";
 
 export function PageHead({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className={`${WRAP} pb-8 pt-10 sm:pt-14`}>
-      <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>
-      <p className="mt-4 max-w-[68ch] text-lg text-soft">{children}</p>
+    <div className="mb-10 border-b border-line bg-sunken">
+      <div className={`${WRAP} py-10 sm:py-14`}>
+        <h1 className="text-[2.125rem] font-semibold tracking-[-0.02em] sm:text-[2.75rem]">{title}</h1>
+        <p className="mt-4 max-w-[70ch] text-lg text-soft">{children}</p>
+      </div>
     </div>
   );
 }

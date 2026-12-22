@@ -14,7 +14,7 @@ export function Copy({ text }: { text: string }) {
     setTimeout(() => setSaid(""), 2000);
   }
   return (
-    <button type="button" onClick={copy} className="min-h-11 rounded-sm px-3 font-semibold text-link transition-colors hover:bg-sunken">
+    <button type="button" onClick={copy} className="min-h-11 rounded-md px-3 text-[15px] font-medium text-link transition-colors hover:bg-sunken">
       <span aria-live="polite">{said || "Copy reply"}</span>
     </button>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { WRAP } from "@/lib/site";
+import { BUTTON, CHIP, FIELD, WRAP } from "@/lib/site";
 import { GATES, SAMPLES } from "@/lib/explain";
 import type { Result } from "@/lib/types";
 import { ResultView } from "@/components/result-view";
@@ -57,7 +57,7 @@ export function LiveDemo() {
                   type="button"
                   onClick={() => setMessage(s.text)}
                   aria-pressed={message === s.text}
-                  className="min-h-11 rounded-sm border border-control px-3 text-[15px] font-medium transition-colors hover:bg-sunken aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg"
+                  className={CHIP}
                 >
                   {s.label}
                 </button>
@@ -74,14 +74,14 @@ export function LiveDemo() {
             onChange={(e) => setMessage(e.target.value)}
             rows={7}
             maxLength={10000}
-            className="w-full resize-y rounded-sm border-2 border-rule bg-surface p-4 text-lg leading-relaxed"
+            className={`${FIELD} w-full resize-y p-4 leading-relaxed`}
           />
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={run}
               disabled={busy || !message.trim()}
-              className="min-h-12 rounded-sm bg-field px-6 text-lg font-bold text-on-field transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              className={BUTTON}
             >
               {busy ? "Running…" : "Normalize"}
             </button>
@@ -98,12 +98,12 @@ export function LiveDemo() {
             {busy ? "Running the model." : result ? `Done. Next step: ${GATES[result.case.gate].label}.` : ""}
           </p>
           {error && (
-            <p role="alert" className="bg-stop-bg p-4 text-ink">
+            <p role="alert" className="rounded-md bg-stop-bg p-4 text-ink">
               {error}
             </p>
           )}
           {!result && !error && (
-            <div className="flex h-full min-h-60 items-center justify-center border-2 border-dashed border-control p-6 text-center text-soft">
+            <div className="flex h-full min-h-60 items-center justify-center rounded-lg border border-line-strong bg-sunken p-6 text-center text-soft">
               {busy ? "Waiting for the model…" : "The result appears here."}
             </div>
           )}

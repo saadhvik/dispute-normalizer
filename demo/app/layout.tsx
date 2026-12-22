@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Archivo, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Hanken_Grotesk } from "next/font/google";
 import { Footer, Header } from "@/components/site";
 import { savedOnly } from "@/lib/mode";
 import "./globals.css";
 
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin", "latin-ext"] });
+const brand = Hanken_Grotesk({ variable: "--font-brand", subsets: ["latin", "latin-ext"] });
 const code = Geist_Mono({ variable: "--font-code", subsets: ["latin"] });
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} ${code.variable} antialiased`}>
+    <html lang="en" className={`${brand.variable} ${code.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-3">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-surface focus:p-3">
           Skip to content
         </a>
         <Header live={!savedOnly} />

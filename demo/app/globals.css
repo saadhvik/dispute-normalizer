@@ -4,26 +4,30 @@
   color-scheme: light dark;
   --bg: #ffffff;
   --surface: #ffffff;
-  --sunken: #f4f4f1;
-  --ink: #11151d;
-  --soft: #50586a;
-  --line: #d9dbdf;
-  --rule: #11151d;
-  --control: #7b8291;
-  --field: #14409f;
-  --on-field: #ffffff;
-  --field-soft: #ccdafa;
-  --link: #14409f;
-  --go: #0a6b43;
-  --go-bg: #dcf3e6;
-  --ask: #7d4a00;
-  --ask-bg: #ffecc2;
-  --stop: #b3201c;
-  --stop-bg: #ffe0dc;
-  --mark-order: #cfe0ff;
-  --mark-defect: #ffe78f;
-  --mark-amount: #bfeed3;
-  --mark-attack: #ffc4bd;
+  --sunken: #f4f6f9;
+  --ink: #0f1b2d;
+  --soft: #4a586b;
+  --line: #e1e6ec;
+  --line-strong: #c9d1db;
+  --control: #7b8798;
+  --accent: #0b57c4;
+  --accent-strong: #08459d;
+  --accent-soft: #e8f0fc;
+  --on-accent: #ffffff;
+  --link: #0b57c4;
+  --navy: #0b1a30;
+  --on-navy: #ffffff;
+  --navy-soft: #b4c2d6;
+  --go: #0b6e4a;
+  --go-bg: #e6f4ed;
+  --ask: #855000;
+  --ask-bg: #fdf1d8;
+  --stop: #b42318;
+  --stop-bg: #fdecea;
+  --mark-order: #d6e5fd;
+  --mark-defect: #fdeab0;
+  --mark-amount: #cdeedb;
+  --mark-attack: #fbd0cb;
   --local: #1c56c9;
   --claude: #c2571a;
 }
@@ -32,15 +36,17 @@
   :root {
     --bg: #0d1119;
     --surface: #141a26;
-    --sunken: #1a2130;
+    --sunken: #111722;
     --ink: #edf0f6;
-    --soft: #a9b2c4;
-    --line: #2c3547;
-    --rule: #8b95a9;
+    --soft: #a9b4c6;
+    --line: #273044;
+    --line-strong: #38435a;
     --control: #77829a;
-    --field: #123580;
-    --field-soft: #c3d3f7;
-    --link: #9dbbff;
+    --accent: #2f6fdb;
+    --accent-strong: #2460c4;
+    --accent-soft: #1a2c4d;
+    --link: #9dbfff;
+    --navy: #080c14;
     --go: #7fdcae;
     --go-bg: #12382a;
     --ask: #ffcf7a;
@@ -63,23 +69,30 @@
   --color-ink: var(--ink);
   --color-soft: var(--soft);
   --color-line: var(--line);
-  --color-rule: var(--rule);
+  --color-line-strong: var(--line-strong);
   --color-control: var(--control);
-  --color-field: var(--field);
-  --color-on-field: var(--on-field);
-  --color-field-soft: var(--field-soft);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
   --color-link: var(--link);
+  --color-navy: var(--navy);
+  --color-on-navy: var(--on-navy);
+  --color-navy-soft: var(--navy-soft);
   --color-go: var(--go);
   --color-go-bg: var(--go-bg);
   --color-ask: var(--ask);
   --color-ask-bg: var(--ask-bg);
   --color-stop: var(--stop);
   --color-stop-bg: var(--stop-bg);
-  --font-sans: var(--font-archivo), "Noto Sans", system-ui, sans-serif;
+  --font-sans: var(--font-brand), "Noto Sans", system-ui, sans-serif;
   --font-mono: var(--font-code), ui-monospace, monospace;
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
   body {
     background: var(--bg);
     color: var(--ink);
@@ -98,24 +111,13 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid var(--link);
+    outline: 2px solid var(--link);
     outline-offset: 2px;
   }
-  .on-field :focus-visible {
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
     outline-color: #ffffff;
   }
-}
-
-/* The striped edge of an airmail envelope. */
-.airmail {
-  height: 10px;
-  background: repeating-linear-gradient(
-    115deg,
-    #c9302c 0 16px,
-    #ffffff 16px 28px,
-    #14409f 28px 44px,
-    #ffffff 44px 56px
-  );
 }
 
 mark {

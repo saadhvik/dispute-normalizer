@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/page-head";
-import { REPO, WRAP } from "@/lib/site";
+import { H2, H3, LINK, REPO, WRAP } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Decisions",
@@ -30,34 +30,34 @@ const NOT_BUILT = [
 export default function Page() {
   return (
     <>
-      <PageHead title="What was decided, and what it cost">
+      <PageHead title="Product decisions">
         Support teams get order disputes in many languages. A model can read them, but it can also invent an order
         number or be talked into a refund. These choices come from that.
       </PageHead>
       <section aria-label="Decisions" className={WRAP}>
-        <ul className="border-t-2 border-rule">
+        <ul className="border-t border-line-strong">
           {DECISIONS.map(([title, why, cost]) => (
             <li key={title} className="grid gap-x-10 gap-y-2 border-b border-line py-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,4fr)]">
-              <h2 className="text-xl font-bold">{title}</h2>
+              <h2 className={H3}>{title}</h2>
               <p>{why}</p>
-              <p className="text-soft"><strong className="text-ink">Cost:</strong> {cost}</p>
+              <p className="text-soft"><strong className="font-medium text-ink">Cost:</strong> {cost}</p>
             </li>
           ))}
         </ul>
       </section>
-      <div className={`${WRAP} mt-16 grid gap-x-14 gap-y-12 md:grid-cols-2`}>
+      <div className={`${WRAP} mt-20 grid gap-x-14 gap-y-12 md:grid-cols-2`}>
         <section>
-          <h2 className="text-3xl font-extrabold tracking-tight">Next, in this order</h2>
-          <ol className="mt-5 list-decimal space-y-4 pl-6 text-lg marker:font-bold">
-            {NEXT.map(([what, why]) => <li key={what} className="pl-1"><strong>{what}</strong><span className="block text-soft">{why}</span></li>)}
+          <h2 className={H2}>Next, in this order</h2>
+          <ol className="mt-5 list-decimal space-y-4 pl-6 text-lg marker:text-soft">
+            {NEXT.map(([what, why]) => <li key={what} className="pl-1"><strong className="font-semibold">{what}</strong><span className="block text-soft">{why}</span></li>)}
           </ol>
         </section>
         <section>
-          <h2 className="text-3xl font-extrabold tracking-tight">Left out on purpose</h2>
+          <h2 className={H2}>Left out on purpose</h2>
           <ul className="mt-5 space-y-4 text-lg">
-            {NOT_BUILT.map(([what, why]) => <li key={what}><strong>{what}</strong><span className="block text-soft">{why}</span></li>)}
+            {NOT_BUILT.map(([what, why]) => <li key={what}><strong className="font-semibold">{what}</strong><span className="block text-soft">{why}</span></li>)}
           </ul>
-          <a href={`${REPO}/blob/main/docs/PRODUCT.md`} className="mt-5 inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4">
+          <a href={`${REPO}/blob/main/docs/PRODUCT.md`} className={`${LINK} mt-5`}>
             Read the full product brief
           </a>
         </section>

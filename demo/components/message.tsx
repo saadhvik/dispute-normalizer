@@ -18,7 +18,7 @@ export function Message({ text, model, rules = [], className = "" }: {
         {parts.map((p, i) => (p.kind ? <mark key={i} data-kind={p.kind}>{p.text}</mark> : p.text))}
       </blockquote>
       {used.length > 0 && (
-        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-soft">
+        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-soft">
           {used.map((k) => (
             <span key={k}><mark data-kind={k} className="text-ink">{KINDS[k]}</mark></span>
           ))}
