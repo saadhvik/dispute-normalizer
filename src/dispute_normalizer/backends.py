@@ -1,15 +1,19 @@
 """Ways to get a raw extraction. Each takes the message and returns a dict, or raises ExtractionError."""
 
+from __future__ import annotations
+
+import http.client
 import json
 import os
-import urllib.error
 import urllib.request
 from collections.abc import Callable
 from pathlib import Path
-
-import anthropic
+from typing import TYPE_CHECKING
 
 from .schema import ModelExtraction
+
+if TYPE_CHECKING:
+    import anthropic
 
 Backend = Callable[[str], dict]
 
@@ -32,6 +36,8 @@ def claude_backend(
     on_response: Callable[[object], None] | None = None,
 ) -> Backend:
     """on_response sees every raw reply, for logging token use."""
+    import anthropic  # slow to load, and the local model does not need it
+
     model = model or os.environ.get("DISPUTE_MODEL", DEFAULT_CLAUDE_MODEL)
     client = client or anthropic.Anthropic(timeout=60.0)
     schema = anthropic.transform_schema(ModelExtraction)
@@ -83,16 +89,22 @@ def ollama_backend(model: str = "qwen3:4b-instruct", url: str = "http://localhos
         )
         try:
             with urllib.request.urlopen(request, timeout=300) as r:
-                reply = json.load(r)
-        except (urllib.error.URLError, TimeoutError) as e:
+                reply = _loads(r.read())
+        except (OSError, http.client.HTTPException) as e:  # OSError covers URLError, timeouts and dropped connections
             raise ExtractionError("MODEL_UNAVAILABLE") from e
-        return _loads(reply["message"]["content"])
+        try:
+            return _loads(reply["message"]["content"])
+        except (KeyError, TypeError) as e:
+            raise ExtractionError("MODEL_INVALID_OUTPUT") from e
 
     return extract
 
 
-def _loads(text: str) -> dict:
+def _loads(text: str | bytes) -> dict:
     try:
-        return json.loads(text)
-    except json.JSONDecodeError as e:
+        value = json.loads(text)
+    except ValueError as e:
         raise ExtractionError("MODEL_INVALID_OUTPUT") from e
+    if not isinstance(value, dict):
+        raise ExtractionError("MODEL_INVALID_OUTPUT")
+    return value

@@ -24,6 +24,11 @@ function runNormalizer(message: string): Promise<{ code: number | null; stdout: 
     let stdout = "";
     let stderr = "";
     const timer = setTimeout(() => child.kill(), TIMEOUT_MS);
+    // Decode as a stream, so a character split across two chunks is not garbled.
+    child.stdout.setEncoding("utf8");
+    child.stderr.setEncoding("utf8");
+    // If Python dies early the pipe breaks. "close" or "error" reports it; this stops the server crashing.
+    child.stdin.on("error", () => {});
     child.stdout.on("data", (d) => (stdout += d));
     child.stderr.on("data", (d) => (stderr += d));
     child.on("error", (e) => {
@@ -39,6 +44,10 @@ function runNormalizer(message: string): Promise<{ code: number | null; stdout: 
 }
 
 export async function POST(request: Request) {
+  // A page on another site can post plain text here without asking, but not JSON.
+  if (!request.headers.get("content-type")?.startsWith("application/json")) {
+    return Response.json({ error: "Send JSON." }, { status: 415 });
+  }
   let message: unknown;
   try {
     ({ message } = await request.json());

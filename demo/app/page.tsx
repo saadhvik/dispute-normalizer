@@ -81,7 +81,7 @@ export default function Home() {
             onChange={(e) => setMessage(e.target.value)}
             rows={7}
             maxLength={10000}
-            className="w-full resize-y rounded-lg border border-neutral-300 bg-white p-3 text-base leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-neutral-700 dark:bg-neutral-900"
+            className="w-full resize-y rounded-lg border border-neutral-500 bg-white p-3 text-base leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-neutral-500 dark:bg-neutral-900"
           />
           <div className="flex flex-wrap items-center gap-3">
             <button
@@ -92,14 +92,18 @@ export default function Home() {
             >
               {busy ? "Running…" : "Normalize"}
             </button>
-            <p className="text-sm text-neutral-600 dark:text-neutral-400" aria-live="polite">
-              {busy ? `Local model working, ${elapsed}s (usually 15–40s)` : "Local qwen3:4b via Ollama · free"}
+            <p className="text-sm text-neutral-600 dark:text-neutral-400">
+              {busy ? `Local model working, ${elapsed}s (usually 15–40s, longer the first time)` : "Local qwen3:4b via Ollama · free"}
             </p>
           </div>
         </section>
 
         <section aria-labelledby="result-heading" aria-busy={busy} className="min-w-0">
           <h2 id="result-heading" className="sr-only">Result</h2>
+          {/* Announces start and finish only. The visible timer changes every second and would be read out each time. */}
+          <p role="status" className="sr-only">
+            {busy ? "Running the model." : result ? `Done. Next step: ${GATES[result.case.gate].label}.` : ""}
+          </p>
           {error && (
             <p role="alert" className="rounded-lg border border-rose-600/30 bg-rose-50 p-4 text-rose-950 dark:bg-rose-950/40 dark:text-rose-100">
               {error}

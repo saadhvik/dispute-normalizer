@@ -28,7 +28,7 @@ FLOORS = {
         "claimed_evidence_types": 30, "amount": 30, "injection_risk": 30,
     },
     ("test_hard_qwen3_4b_prompt_v2.json", "hard"): {
-        "customer_language": 27, "order_id": 30, "dispute_category": 23, "requested_remedy": 24,
+        "customer_language": 28, "order_id": 30, "dispute_category": 23, "requested_remedy": 24,
         "claimed_evidence_types": 29, "amount": 29, "injection_risk": 29,
     },
 }

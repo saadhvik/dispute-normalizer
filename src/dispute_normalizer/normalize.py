@@ -64,16 +64,16 @@ def apply_guards(x: ModelExtraction, message: str, case_id: str) -> NormalizedCa
     money = None
     if x.amount_quote:
         parsed = guards.parse_money(x.amount_quote)
-        if parsed and guards.is_grounded(x.amount_quote, message):
-            money = Money(quote=guards.clean(x.amount_quote), value=parsed[0], currency=parsed[1], role=x.amount_role)
+        quote = guards.clean(x.amount_quote)
+        if parsed and len(quote) <= guards.AMOUNT_QUOTE_MAX_CHARS and guards.is_grounded(quote, message):
+            # On an attack, keep the number but none of the customer's wording around it.
+            money = Money(quote=parsed[0] if injection else quote, value=parsed[0], currency=parsed[1], role=x.amount_role)
             if money.currency is None:
                 warnings.append("CURRENCY_UNCLEAR")
         else:
             warnings.append("AMOUNT_REJECTED")
 
-    language = x.customer_language.strip().lower()[:2] if x.customer_language.lower() != "und" else "und"
-    if not re.fullmatch(r"[a-z]{2}|und", language):
-        language = "und"
+    language = guards.language_code(x.customer_language)
 
     if injection:
         gate = Gate.HUMAN_REVIEW

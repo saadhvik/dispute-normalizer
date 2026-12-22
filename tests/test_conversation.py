@@ -92,3 +92,10 @@ def test_cases_from_different_conversations_cannot_be_merged():
     other = normalize("x", "case-8", lambda _: BLANK)
     with pytest.raises(ValueError):
         merge(turn("x"), other)
+
+
+def test_an_unread_message_is_not_forgotten_after_a_thank_you():
+    first = turn("EN-5 arrived broken", order_id_quotes=["EN-5"], dispute_category="DAMAGED")
+    state = merge(first, normalize("x" * 4001, "case-7", lambda _: BLANK))
+    state = merge(state, turn("Thanks!"))
+    assert state.gate == "HUMAN_REVIEW" and "MESSAGE_TOO_LONG" in state.warnings

@@ -55,7 +55,8 @@ def merge(prior: NormalizedCase, latest: NormalizedCase, recent_messages: list[s
     evidence = guards.fix_evidence(prior.claimed_evidence_types + latest.claimed_evidence_types)
 
     latest_failed = any(w.startswith(_FAILURES) for w in latest.warnings)
-    if injection or latest_failed:
+    # Checked over the whole conversation: a later "thanks" does not mean the unread message was read.
+    if injection or any(w.startswith(_FAILURES) for w in warnings):
         gate = Gate.HUMAN_REVIEW
     elif order_id is None:
         gate = Gate.ASK_CUSTOMER

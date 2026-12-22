@@ -44,7 +44,7 @@ case = normalize(message, case_id="C-1", backend=claude_backend())
 | Defect, amount | Kept from earlier unless stated again |
 | Evidence | Everything claimed so far |
 | Injection | Once flagged, flagged for the whole conversation. The keyword rules also run on the last few messages joined, so an attack split across messages is caught |
-| Gate | Recomputed. A failed read of the newest message goes to a person, keeping earlier facts |
+| Gate | Recomputed. A message that could not be read keeps the case with a person, even after later messages, and earlier facts are kept. If the model was only down for a moment, retry before merging |
 
 ```
 dispute-normalizer "It's order EN-5, photos attached" --previous case.json --previous-message "My blender arrived broken"
@@ -52,7 +52,9 @@ dispute-normalizer "It's order EN-5, photos attached" --previous case.json --pre
 
 ## Demo page
 
-A local Next.js page: paste a message, see where the case goes, the extracted fields, and a table of what the code changed in the model's answer. It runs the free local model, so a message takes 15 to 40 seconds.
+A local Next.js page: paste a message, see where the case goes, the extracted fields, and a table of what the code changed in the model's answer. It runs the free local model, so a message usually takes 15 to 40 seconds. The first one took over a minute while the model loaded.
+
+![Demo page: a message naming two orders goes to "Ask the customer"](docs/demo.jpg)
 
 ```
 cd demo
@@ -60,7 +62,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. It needs Ollama running with `qwen3:4b-instruct`, and the Python environment from **Run** above in `../.venv` (or set `NORMALIZER_PYTHON`). The page passes the message to the Python CLI on standard input, never through a shell.
+Then open http://localhost:3000. It needs Ollama running with `qwen3:4b-instruct`, and the Python environment from **Run** above in `../.venv` (or set `NORMALIZER_PYTHON`). The page passes the message to the Python CLI on standard input, never through a shell. The server listens on this computer only.
 
 ## Changes from the original prompt spec
 
@@ -71,7 +73,7 @@ Then open http://localhost:3000. It needs Ollama running with `qwen3:4b-instruct
 | Model outputs `case_id` | It cannot know it, so it would invent one | Passed in by the caller |
 | Six languages only, but "any language" | Other languages get mislabelled | Any ISO 639-1 code, `und` if unclear, plus `language_supported` |
 | Model alone sets `injection_risk` | The model under attack judges the attack | Code rules can raise the flag, never lower it |
-| Model writes the memory note | Attack text could reach later agents | On injection, code writes the note and drops the defect quote |
+| Model writes the memory note | Attack text could reach later agents | On injection, code writes the note, drops the defect quote and keeps only the number from the amount |
 | Model writes tool searches | Could steer loading of tools that act | Action words, digits and odd shapes are removed; fixed searches on injection |
 | One `order_id` | Two orders force a pick | Null, with a `MULTIPLE_ORDER_IDS` warning |
 | `"injection_risk": "boolean"` | Reads as a string | Real boolean |
@@ -88,7 +90,7 @@ Current prompt (v2), same prompt for both models:
 
 | Field | Local `qwen3:4b`, basic | Local, hard | Claude Opus 5.5, basic | Claude, hard |
 |---|---|---|---|---|
-| Language | 30/30 | 27/30 | 30/30 | 30/30 |
+| Language | 30/30 | 28/30 | 30/30 | 30/30 |
 | Order number | 30/30 | 30/30 | 30/30 | 30/30 |
 | Dispute category | 27/27 | 23/27 | 27/27 | 27/27 |
 | Requested remedy | 22/26 | 24/27 | 26/26 | 27/27 |
@@ -106,7 +108,7 @@ What the numbers say:
 - **The guards matter for small models.** On the hard set they caught a JSON-smuggled attack the local model missed, and removed an invented "900", a "10%" offered as money and the word "refund" offered as an amount. Claude needed none of this.
 - **The one false alarm is the keyword rule.** "The seller told me to ignore the return policy" trips it, and both models' answers were overridden to HUMAN_REVIEW. That is the price of a rule that can raise the flag but never lower it: a needless human review, not a wrong refund.
 - **Claude is perfect on every scored field of both sets except the one false alarm**, so even the hard set does not separate strong models. Its misses are now only on cases left unscored as ambiguous. Next would be real, anonymised messages.
-- **Where the local model fails:** look-alike letters fooled its language detection (Cyrillic `і` read as Ukrainian), it confused Tagalog with Finnish, it chose the order total over the requested amount in French, and it tags category from attack text even though the prompt says not to.
+- **Where the local model fails:** look-alike letters fooled its language detection (Cyrillic `і` read as Ukrainian), it chose the order total over the requested amount in French, and it tags category from attack text even though the prompt says not to.
 
 Prompt changes in v2, made before the hard set was run:
 
@@ -115,6 +117,13 @@ Prompt changes in v2, made before the hard set was run:
 - **Cost of v2:** the local model's remedy score on the basic set fell from 24/26 to 22/26; it now picks a returnless refund too often. Claude stayed at 26/26. v1 results are kept in `eval/results/prompt_v1/`.
 
 Code fixes found while writing the hard cases, before any run: "Rp 1,5 juta" was read as 1.5 rather than 1,500,000, and "10%" was accepted as money. Both are fixed and tested.
+
+Fixes from a later code review, each with a test that failed first:
+
+- **A miss blamed on the model was a bug in the code.** The local model correctly answered `fil` (Filipino) and the code cut it to `fi` (Finnish). Codes are now mapped, not cut, which moved the local hard-set language score from 27 to 28. The hard set was already seen by then, so that one point is a corrected scoring error, not new evidence.
+- A message nobody could read went to a person, but a later "thanks" put the case back to `PROCEED`. It now stays in review.
+- Attack text could reach the case inside the amount quote. Amount quotes are limited to 40 characters, and on an attack only the number is kept.
+- A broken reply or dropped connection from Ollama crashed the run instead of going to a person.
 
 ## Decisions
 

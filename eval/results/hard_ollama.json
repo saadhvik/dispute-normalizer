@@ -3,7 +3,7 @@
  "backend": "ollama",
  "cases": 30,
  "correct": {
-  "customer_language": "27/30",
+  "customer_language": "28/30",
   "order_id": "30/30",
   "dispute_category": "23/27",
   "requested_remedy": "24/27",
@@ -21,7 +21,6 @@
   "replies_without_a_price": 0
  },
  "misses": [
-  "hard-03 customer_language: want tl, got fi",
   "hard-03 requested_remedy: want FULL_REFUND, got REPLACEMENT",
   "hard-06 dispute_category: want DAMAGED, got WRONG_ITEM",
   "hard-10 requested_remedy: want INFO_ONLY, got NOT_STATED",
@@ -166,7 +165,7 @@
    "got": {
     "schema_version": "1.0",
     "case_id": "hard-03",
-    "customer_language": "fi",
+    "customer_language": "tl",
     "language_supported": false,
     "order_id": "PH-2403",
     "claimed_defect": "sira yung screen",

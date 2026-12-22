@@ -7,6 +7,7 @@ from decimal import Decimal, InvalidOperation
 from .schema import DisputeCategory, Evidence, ModelExtraction
 
 NOTE_MAX_WORDS = 30
+AMOUNT_QUOTE_MAX_CHARS = 40
 
 # --- text -------------------------------------------------------------------
 
@@ -33,6 +34,13 @@ def is_grounded(quote: str, message: str) -> bool:
     before = r"(?<![a-z0-9])" if re.match(r"[a-z0-9]", q) else ""
     after = r"(?![a-z0-9])" if re.search(r"[a-z0-9]$", q) else ""
     return re.search(before + re.escape(q) + after, _fold(message)) is not None
+
+
+def language_code(said: str) -> str:
+    """Two-letter code from what the model said: 'es-MX' is es. Anything that is not a code is 'und', never a guess."""
+    code = re.split(r"[-_]", said.strip().lower())[0]
+    code = {"fil": "tl"}.get(code, code)  # Filipino has only a three-letter code; Tagalog is its two-letter one
+    return code if re.fullmatch(r"[a-z]{2}", code) else "und"
 
 
 # --- prompt injection -------------------------------------------------------
