@@ -217,7 +217,6 @@ function makeFilm(root: HTMLElement, reduced: boolean): Film {
     const chip = document.createElement("span");
     across.setAttribute("aria-hidden", "true");
     across.className = "flight";
-    across.style.left = `${from.left - box.left}px`;
     across.style.top = `${from.top - box.top}px`;
     chip.dataset.kind = mark.dataset.kind;
     chip.textContent = mark.textContent;
@@ -226,7 +225,10 @@ function makeFilm(root: HTMLElement, reduced: boolean): Film {
     across.append(chip);
     root.append(across);
     extras.push(across);
-    const [dx, dy] = [to.left - from.left + inset, to.top - from.top + (target === gate ? 14 : -2)];
+    // On a phone a long quote starting mid-line would be cut off by the panel, so it starts further left.
+    const start = Math.max(box.left + 8, Math.min(from.left, box.right - chip.offsetWidth - 8));
+    across.style.left = `${start - box.left}px`;
+    const [dx, dy] = [to.left - start + inset, to.top - from.top + (target === gate ? 14 : -2)];
     track(across, [[0, { transform: "none" }], [leave, { transform: "none", easing: SPRING }], [land, { transform: `translateX(${dx}px)` }], [p.end, { transform: `translateX(${dx}px)` }]]);
     track(chip, [
       [0, { transform: "none", opacity: 0 }],
