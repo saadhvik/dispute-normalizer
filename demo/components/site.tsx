@@ -23,8 +23,8 @@ export function Header({ live }: { live: boolean }) {
       className="sticky top-0 z-20 border-b border-line bg-surface"
       onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
     >
-      <div className={`${WRAP} flex flex-wrap items-center lg:flex-nowrap lg:gap-10`}>
-        <Link href="/" onClick={() => setOpen(false)} className="flex min-h-16 items-center gap-2.5 text-[17px] font-semibold tracking-[-0.01em]">
+      <div className={`${WRAP} flex flex-wrap items-center lg:flex-nowrap lg:gap-6 xl:gap-10`}>
+        <Link href="/" onClick={() => setOpen(false)} className="flex min-h-16 shrink-0 items-center gap-2.5 whitespace-nowrap text-[17px] font-semibold tracking-[-0.01em]">
           <Logo />
           Dispute Normalizer
         </Link>
@@ -48,13 +48,13 @@ export function Header({ live }: { live: boolean }) {
               href={href}
               onClick={() => setOpen(false)}
               aria-current={path === href ? "page" : undefined}
-              className="flex min-h-12 items-center text-[15px] text-soft transition-colors -outline-offset-2 hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-ink lg:min-h-16 lg:border-y-2 lg:border-transparent lg:px-3 lg:aria-[current=page]:border-b-accent"
+              className="flex min-h-12 items-center whitespace-nowrap text-[15px] text-soft transition-colors -outline-offset-2 hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-ink lg:min-h-16 lg:border-y-2 lg:border-transparent lg:px-3 lg:aria-[current=page]:border-b-accent"
             >
               {label}
             </Link>
           ))}
-          <a href={REPO} className="flex min-h-12 items-center text-[15px] font-medium text-link hover:underline hover:underline-offset-4 lg:ml-auto lg:min-h-16">
-            View source on GitHub
+          <a href={REPO} className="flex min-h-12 items-center whitespace-nowrap text-[15px] font-medium text-link hover:underline hover:underline-offset-4 lg:ml-auto lg:min-h-16">
+            GitHub
           </a>
         </nav>
       </div>
