@@ -121,18 +121,64 @@
 }
 
 mark {
+  background: linear-gradient(var(--tint), var(--tint)) 0 0 / 100% 100% no-repeat;
   color: var(--ink);
   padding: 0.08em 0.12em;
   border-radius: 2px;
   box-decoration-break: clone;
 }
-mark[data-kind="order"] { background: var(--mark-order); white-space: nowrap; }
-mark[data-kind="defect"] { background: var(--mark-defect); }
-mark[data-kind="amount"] { background: var(--mark-amount); }
+mark[data-kind="order"] { --tint: var(--mark-order); white-space: nowrap; }
+mark[data-kind="defect"] { --tint: var(--mark-defect); }
+mark[data-kind="amount"] { --tint: var(--mark-amount); }
 mark[data-kind="attack"] {
-  background: var(--mark-attack);
+  --tint: var(--mark-attack);
   text-decoration: underline wavy var(--stop) 1.5px;
   text-underline-offset: 4px;
+}
+
+/* A quote on its way from the message to the case. */
+.flight {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+.flight > span {
+  display: block;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 4px;
+  padding: 0.15em 0.5em;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--tint);
+  opacity: 0;
+  box-shadow: 0 6px 16px -6px rgb(15 27 45 / 0.35);
+}
+.flight > [data-kind="order"] { --tint: var(--mark-order); }
+.flight > [data-kind="defect"] { --tint: var(--mark-defect); }
+.flight > [data-kind="amount"] { --tint: var(--mark-amount); }
+.flight > [data-kind="attack"] { --tint: var(--mark-attack); }
+.flight > [data-dropped] { text-decoration: line-through 2px var(--stop); }
+
+/* A transition always starts from where the tile is now, so a new view can interrupt the last one. */
+.sorter-tile {
+  transition: transform 620ms linear(0.0000, 0.0550, 0.1734, 0.3101, 0.4422, 0.5591, 0.6575, 0.7374, 0.8009, 0.8503, 0.8883, 0.9172, 0.9389, 0.9551, 0.9672, 0.9761, 0.9826, 0.9874, 0.9909, 0.9935, 1);
+}
+.sorter-tile::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+}
+.sorter-tile[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
+}
+.sorter-label {
+  animation: label-in 300ms 260ms ease-out both;
+}
+@keyframes label-in {
+  from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

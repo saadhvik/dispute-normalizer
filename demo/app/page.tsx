@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Specimen, type Example } from "@/components/specimen";
-import { GATES } from "@/lib/explain";
+import { Sorter, type Tile } from "@/components/sorter";
+import { GATES, language } from "@/lib/explain";
 import metricsJson from "@/lib/metrics.json";
 import saved from "@/lib/saved.json";
 import { BUTTON, BUTTON_ALT, H2, H3, LINK, PANEL, REPO, WRAP } from "@/lib/site";
@@ -26,6 +27,13 @@ export default function Home() {
     const c = cases.find((x) => x.id === id)!;
     return { id, label, message: c.message, rules: c.rules, result: c.results.claude };
   });
+  const tiles: Tile[] = cases.map((c) => ({
+    id: c.id,
+    message: c.message,
+    language: language(c.results.claude.case.customer_language),
+    gate: c.results.claude.case.gate,
+    attack: c.attack,
+  }));
   const languages = new Set(cases.map((c) => c.results.claude.case.customer_language).filter((l) => l !== "und")).size;
   const [claude, local] = [metrics.claude.all, metrics.local.all];
   const gates = Object.keys(GATES) as Gate[];
@@ -83,12 +91,10 @@ export default function Home() {
         <h2 className={H2}>Where {claude.cases} test messages went</h2>
         <p className="mt-4 max-w-[70ch] text-lg text-soft">
           The test set covers {languages} languages and includes {claude.attacks_with_code.total} attempts at
-          manipulation. These are the results with Claude Opus 5.5.
+          manipulation. Each tile is one message, placed by its result with Claude Opus 5.5. Pick one to read it.
         </p>
-        <div aria-hidden="true" className="mt-10 flex h-4 gap-0.5 overflow-hidden rounded-sm">
-          {gates.map((g) => <div key={g} className={FILL[g]} style={{ flexGrow: claude.gates[g], flexBasis: 0 }} />)}
-        </div>
-        <dl className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-3">
+        <div className="mt-8"><Sorter tiles={tiles} /></div>
+        <dl className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
           {gates.map((g) => (
             <div key={g}>
               <dt className="flex items-center gap-2.5 font-medium">
