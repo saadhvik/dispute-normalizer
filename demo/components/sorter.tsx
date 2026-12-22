@@ -27,7 +27,7 @@ export function Sorter({ tiles }: { tiles: Tile[] }) {
   useEffect(() => {
     const el = area.current;
     if (!el) return;
-    const size = new ResizeObserver(() => setWidth(el.clientWidth));
+    const size = new ResizeObserver(() => { if (el.clientWidth > 0) setWidth(el.clientWidth); });
     size.observe(el);
     // Sort once, when it is first in view, unless the visitor already chose a view.
     const watcher = new IntersectionObserver(([entry]) => {
