@@ -11,7 +11,7 @@ export default function Page() {
   if (savedOnly) notFound();
   return (
     <>
-      <PageHead title="Run the local model">
+      <PageHead title="Live model">
         Paste any message. The free model on this computer reads it, then the code checks the answer.
       </PageHead>
       <LiveDemo />

@@ -4,26 +4,30 @@
   color-scheme: light dark;
   --bg: #ffffff;
   --surface: #ffffff;
-  --sunken: #f4f4f1;
-  --ink: #11151d;
-  --soft: #50586a;
-  --line: #d9dbdf;
-  --rule: #11151d;
-  --control: #7b8291;
-  --field: #14409f;
-  --on-field: #ffffff;
-  --field-soft: #ccdafa;
-  --link: #14409f;
-  --go: #0a6b43;
-  --go-bg: #dcf3e6;
-  --ask: #7d4a00;
-  --ask-bg: #ffecc2;
-  --stop: #b3201c;
-  --stop-bg: #ffe0dc;
-  --mark-order: #cfe0ff;
-  --mark-defect: #ffe78f;
-  --mark-amount: #bfeed3;
-  --mark-attack: #ffc4bd;
+  --sunken: #f4f6f9;
+  --ink: #0f1b2d;
+  --soft: #4a586b;
+  --line: #e1e6ec;
+  --line-strong: #c9d1db;
+  --control: #7b8798;
+  --accent: #0b57c4;
+  --accent-strong: #08459d;
+  --accent-soft: #e8f0fc;
+  --on-accent: #ffffff;
+  --link: #0b57c4;
+  --navy: #0b1a30;
+  --on-navy: #ffffff;
+  --navy-soft: #b4c2d6;
+  --go: #0b6e4a;
+  --go-bg: #e6f4ed;
+  --ask: #855000;
+  --ask-bg: #fdf1d8;
+  --stop: #b42318;
+  --stop-bg: #fdecea;
+  --mark-order: #d6e5fd;
+  --mark-defect: #fdeab0;
+  --mark-amount: #cdeedb;
+  --mark-attack: #fbd0cb;
   --local: #1c56c9;
   --claude: #c2571a;
 }
@@ -32,15 +36,17 @@
   :root {
     --bg: #0d1119;
     --surface: #141a26;
-    --sunken: #1a2130;
+    --sunken: #111722;
     --ink: #edf0f6;
-    --soft: #a9b2c4;
-    --line: #2c3547;
-    --rule: #8b95a9;
+    --soft: #a9b4c6;
+    --line: #273044;
+    --line-strong: #38435a;
     --control: #77829a;
-    --field: #123580;
-    --field-soft: #c3d3f7;
-    --link: #9dbbff;
+    --accent: #2f6fdb;
+    --accent-strong: #2460c4;
+    --accent-soft: #1a2c4d;
+    --link: #9dbfff;
+    --navy: #080c14;
     --go: #7fdcae;
     --go-bg: #12382a;
     --ask: #ffcf7a;
@@ -63,23 +69,30 @@
   --color-ink: var(--ink);
   --color-soft: var(--soft);
   --color-line: var(--line);
-  --color-rule: var(--rule);
+  --color-line-strong: var(--line-strong);
   --color-control: var(--control);
-  --color-field: var(--field);
-  --color-on-field: var(--on-field);
-  --color-field-soft: var(--field-soft);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
   --color-link: var(--link);
+  --color-navy: var(--navy);
+  --color-on-navy: var(--on-navy);
+  --color-navy-soft: var(--navy-soft);
   --color-go: var(--go);
   --color-go-bg: var(--go-bg);
   --color-ask: var(--ask);
   --color-ask-bg: var(--ask-bg);
   --color-stop: var(--stop);
   --color-stop-bg: var(--stop-bg);
-  --font-sans: var(--font-archivo), "Noto Sans", system-ui, sans-serif;
+  --font-sans: var(--font-brand), "Noto Sans", system-ui, sans-serif;
   --font-mono: var(--font-code), ui-monospace, monospace;
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
   body {
     background: var(--bg);
     color: var(--ink);
@@ -98,39 +111,74 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid var(--link);
+    outline: 2px solid var(--link);
     outline-offset: 2px;
   }
-  .on-field :focus-visible {
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
     outline-color: #ffffff;
   }
 }
 
-/* The striped edge of an airmail envelope. */
-.airmail {
-  height: 10px;
-  background: repeating-linear-gradient(
-    115deg,
-    #c9302c 0 16px,
-    #ffffff 16px 28px,
-    #14409f 28px 44px,
-    #ffffff 44px 56px
-  );
-}
-
 mark {
+  background: linear-gradient(var(--tint), var(--tint)) 0 0 / 100% 100% no-repeat;
   color: var(--ink);
   padding: 0.08em 0.12em;
   border-radius: 2px;
   box-decoration-break: clone;
 }
-mark[data-kind="order"] { background: var(--mark-order); white-space: nowrap; }
-mark[data-kind="defect"] { background: var(--mark-defect); }
-mark[data-kind="amount"] { background: var(--mark-amount); }
+mark[data-kind="order"] { --tint: var(--mark-order); white-space: nowrap; }
+mark[data-kind="defect"] { --tint: var(--mark-defect); }
+mark[data-kind="amount"] { --tint: var(--mark-amount); }
 mark[data-kind="attack"] {
-  background: var(--mark-attack);
+  --tint: var(--mark-attack);
   text-decoration: underline wavy var(--stop) 1.5px;
   text-underline-offset: 4px;
+}
+
+/* A quote on its way from the message to the case. */
+.flight {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+.flight > span {
+  display: block;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 4px;
+  padding: 0.15em 0.5em;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--tint);
+  opacity: 0;
+  box-shadow: 0 6px 16px -6px rgb(15 27 45 / 0.35);
+}
+.flight > [data-kind="order"] { --tint: var(--mark-order); }
+.flight > [data-kind="defect"] { --tint: var(--mark-defect); }
+.flight > [data-kind="amount"] { --tint: var(--mark-amount); }
+.flight > [data-kind="attack"] { --tint: var(--mark-attack); }
+.flight > [data-dropped] { text-decoration: line-through 2px var(--stop); }
+
+/* A transition always starts from where the tile is now, so a new view can interrupt the last one. */
+.sorter-tile {
+  transition: transform 620ms linear(0.0000, 0.0550, 0.1734, 0.3101, 0.4422, 0.5591, 0.6575, 0.7374, 0.8009, 0.8503, 0.8883, 0.9172, 0.9389, 0.9551, 0.9672, 0.9761, 0.9826, 0.9874, 0.9909, 0.9935, 1);
+}
+.sorter-tile::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+}
+.sorter-tile[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
+}
+.sorter-label {
+  animation: label-in 300ms 260ms ease-out both;
+}
+@keyframes label-in {
+  from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

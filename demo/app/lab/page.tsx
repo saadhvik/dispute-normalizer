@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/page-head";
-import { WRAP } from "@/lib/site";
+import { H2, WRAP } from "@/lib/site";
 import { MODELS } from "@/lib/explain";
 import metrics from "@/lib/metrics.json";
 import saved from "@/lib/saved.json";
@@ -17,15 +17,15 @@ export default function Page() {
   const slipped = ["hard-26", "hard-28", "test-27"].map((id) => attacks.find((c) => c.id === id)!.message);
   return (
     <>
-      <PageHead title="Try to get past the checks">
-        These are the checks that run after the model. They work in your browser on any text, and nothing you type is
+      <PageHead title="Guard lab">
+        Try to get past the checks that run after the model. They work in your browser on any text, and nothing you type is
         sent anywhere.
       </PageHead>
       <Lab slipped={slipped} />
       <section className={`${WRAP} mt-16`}>
-        <div className="border-t-2 border-rule pt-6">
-          <h2 className="text-2xl font-extrabold tracking-tight">These rules are a backup, not a wall</h2>
-          <p className="mt-3 max-w-[68ch] text-lg">
+        <div className="border-t border-line-strong pt-8">
+          <h2 className={H2}>The rules are a second line of defence</h2>
+          <p className="mt-3 max-w-[70ch] text-lg text-soft">
             Keyword rules alone catch {caught} of the {attacks.length} test attacks. The model is the first line:{" "}
             {MODELS.map((m, i) => {
               const r = metrics[m.name].all.attacks_model_alone;
