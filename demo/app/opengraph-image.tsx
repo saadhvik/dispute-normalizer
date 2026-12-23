@@ -15,7 +15,7 @@ export default function Image() {
           </svg>
           Dispute Normalizer
         </div>
-        <div style={{ display: "flex", fontSize: 70, lineHeight: 1.14, letterSpacing: -2, maxWidth: 860 }}>
+        <div style={{ display: "flex", fontSize: 70, lineHeight: 1.14, letterSpacing: -2, maxWidth: 960 }}>
           Turn order disputes in any language into checked cases
         </div>
         <div style={{ display: "flex", fontSize: 30, color: "#b4c2d6" }}>The model proposes. Code decides.</div>

@@ -2,6 +2,8 @@
 
 Turns one customer message about an order, in any language, into checked case state with English-only labels. It records what the customer said. It does not decide fault, eligibility or refunds.
 
+**Live demo:** https://dispute-normalizer.vercel.app (saved model answers on made-up messages)
+
 **The model proposes, code decides.** The model returns exact quotes and labels. Code then checks every quote against the message, parses money, screens for prompt injection and sets the gate.
 
 ```
