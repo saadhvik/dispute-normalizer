@@ -79,13 +79,16 @@ export function Specimen({ examples }: { examples: Example[] }) {
   useEffect(() => {
     if (!playing) return;
     let last = performance.now();
+    // The loop runs until playing is turned off, never ending itself. A stop and a start that land together
+    // leave `playing` unchanged, so a loop that had ended would not be started again.
     let frame = requestAnimationFrame(function tick(now) {
       const f = film.current;
-      if (!f) return;
-      show(f.time + Math.min(Math.max(now - last, 0), 50));
+      if (f) {
+        show(f.time + Math.min(Math.max(now - last, 0), 50));
+        if (f.time >= f.end) setPlaying(false);
+      }
       last = now;
-      if (f.time >= f.end) setPlaying(false);
-      else frame = requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     });
     return () => cancelAnimationFrame(frame);
   }, [playing, id, show]);
