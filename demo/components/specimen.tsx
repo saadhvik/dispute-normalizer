@@ -46,24 +46,27 @@ export function Specimen({ examples }: { examples: Example[] }) {
   useEffect(() => {
     const root = panel.current;
     if (!root) return;
-    let width = root.clientWidth;
     const build = (at: number) => {
       film.current?.destroy();
       film.current = makeFilm(root, calm());
       show(at * film.current.end);
     };
-    build(1);
+    // The page can be hidden when this runs, and then nothing has a position to measure. Build once it has a size.
+    let width = 0;
+    const fit = () => {
+      if (root.clientWidth === width) return;
+      const appeared = width === 0;
+      width = root.clientWidth;
+      if (!appeared) setPlaying(false);
+      if (width > 0) build(1);
+    };
+    fit();
     const start = () => { seen.current = true; if (!calm()) { show(0); setPlaying(true); } };
     const watcher = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { watcher.disconnect(); start(); }
     }, { threshold: seen.current ? 0 : 0.35 });
     watcher.observe(root);
-    const resize = new ResizeObserver(() => {
-      if (root.clientWidth === width) return;
-      width = root.clientWidth;
-      setPlaying(false);
-      build(1);
-    });
+    const resize = new ResizeObserver(fit);
     resize.observe(root);
     return () => {
       watcher.disconnect();
@@ -203,13 +206,14 @@ function makeFilm(root: HTMLElement, reduced: boolean): Film {
       [p.end, { backgroundSize: "100% 100%" }],
     ]);
     const target = mark.dataset.kind === "attack" ? gate : fields.find((f) => f.dataset.from === mark.dataset.kind);
-    if (!target) return;
+    const from = mark.getClientRects()[0];
+    if (!target || !from) return;
     const [leave, land] = [p.flights[i], p.flights[i] + FLIGHT];
     landed.set(target, Math.max(landed.get(target) ?? 0, land - 120));
     if (reduced) return;
 
     // Across and down run on different curves, so the quote travels in an arc.
-    const [from, to] = [mark.getClientRects()[0], target.getBoundingClientRect()];
+    const to = target.getBoundingClientRect();
     const inset = target === gate ? 12 : -8;
     // An attack stays in view until the decision it causes appears.
     const leaves = target === gate ? p.gate : land - 120;
