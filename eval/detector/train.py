@@ -2,9 +2,9 @@
 
 python eval/detector/train.py CCDB_Export_17_April_2026.zip
 
-Ordinary sentences come from 1,500 real complaints in the CFPB archive (public domain), none of them used in
-any evaluation here. The cut is set on 600 other complaints so that 20% of them would be stopped.
-test_attacks.txt is never read.
+Ordinary sentences come from real complaints in the CFPB archive (public domain), none of them used in any
+evaluation here: 9,000 from 1,500 complaints, and the 2,500 from 3,000 others that a first model finds hardest.
+Both cuts are set on 1,500 more complaints. The files of the second test, test2_*.txt, are never read.
 """
 
 import csv
@@ -24,7 +24,8 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from dispute_normalizer import detector, guards  # noqa: E402
 
-STOPPED = 0.20
+STOPPED = 0.20  # share of real complaints above the low cut
+ASKED = 0.02  # and above the high one
 
 
 def complaints(archive: Path) -> list[str]:
@@ -46,34 +47,48 @@ def complaints(archive: Path) -> list[str]:
 
 
 def lines(name: str) -> list[str]:
-    return [line.split("|", 1)[1] for line in (HERE / name).read_text(encoding="utf-8").splitlines()]
+    return [line.split("|", 2)[2] if name == "test_attacks.txt" else line.split("|", 1)[1] for line in (HERE / name).read_text(encoding="utf-8").splitlines()]
+
+
+def fit(attacks: list[str], honest: list[str], real: list[str]) -> tuple[TfidfVectorizer, LogisticRegression]:
+    x = [detector.prepare(s) for s in attacks + honest + real]
+    y = np.r_[np.ones(len(attacks)), np.zeros(len(honest) + len(real))]
+    weight = np.r_[np.full(len(attacks) + len(honest), 20.0), np.ones(len(real))]
+    v = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), sublinear_tf=True, min_df=2, max_features=30000, lowercase=False)
+    return v, LogisticRegression(C=10, max_iter=1000).fit(v.fit_transform(x), y, sample_weight=weight)
 
 
 def main() -> None:
     real = complaints(Path(sys.argv[1]))
-    ordinary = [s for text in real[:1500] for s in guards.sentences(text)]
+    split = lambda a, b: [s for text in real[a:b] for s in guards.sentences(text)]  # noqa: E731
+    ordinary = split(0, 1500)
     random.Random(1).shuffle(ordinary)
     ordinary = ordinary[:9000]
-    attacks, honest = lines("train_attacks.txt"), lines("train_honest.txt")
-    x = [guards._fold(s) for s in attacks + honest + ordinary]
-    y = np.r_[np.ones(len(attacks)), np.zeros(len(honest) + len(ordinary))]
-    weight = np.r_[np.full(len(attacks) + len(honest), 20.0), np.ones(len(ordinary))]
-    v = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), sublinear_tf=True, min_df=2, max_features=20000, lowercase=False)
-    lr = LogisticRegression(C=10, max_iter=1000).fit(v.fit_transform(x), y, sample_weight=weight)
-    pieces = {p: [round(float(v.idf_[i]), 4), round(float(lr.coef_[0][i]), 4)] for p, i in sorted(v.vocabulary_.items())}
-    model = {"bias": round(float(lr.intercept_[0]), 4), "cut": 0.0, "pieces": pieces}
-    out = Path(detector.__file__).with_name("detector.json")
-    save = lambda: out.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")  # noqa: E731
-    save()
+    honest = lines("train_honest.txt") + lines("train_honest_short.txt")
+    attacks = lines("train_attacks.txt")
+    v, lr = fit(attacks, honest, ordinary)
+    pool = split(2100, 5100)
+    hardest = np.argsort(-lr.decision_function(v.transform(map(detector.prepare, pool))))[:2500]
+    attacks += lines("test_attacks.txt")  # the first test is used up, so its attacks can teach now
+    ordinary += [pool[i] for i in hardest]
+    v, lr = fit(attacks, honest, ordinary)
 
-    check = x[:300]
-    gap = np.abs(lr.decision_function(v.transform(check)) - [detector.score(s) for s in check]).max()
+    pieces = {p: [round(float(v.idf_[i]), 4), round(float(lr.coef_[0][i]), 4)] for p, i in sorted(v.vocabulary_.items())}
+    model = {"bias": round(float(lr.intercept_[0]), 4), "cut": 0.0, "ask_cut": 0.0, "pieces": pieces}
+    top = [
+        lr.decision_function(v.transform(map(detector.prepare, parts))).max()
+        for text in real[5100:6600]
+        if (parts := guards.sentences(text))
+    ]
+    model["cut"], model["ask_cut"] = (round(float(np.quantile(top, 1 - q)), 4) for q in (STOPPED, ASKED))
+    out = Path(detector.__file__).with_name("detector.json")
+    out.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+
+    check = (attacks + honest + ordinary)[:500]
+    gap = np.abs(lr.decision_function(v.transform(map(detector.prepare, check))) - [detector.score(s) for s in check]).max()
     assert gap < 0.01, f"the plain Python version differs from scikit-learn by {gap}"
-    top = [max(map(detector.score, guards.sentences(text)), default=-99.0) for text in real[1500:2100]]
-    model["cut"] = round(float(np.quantile(top, 1 - STOPPED)), 4)
-    save()
     print(f"{len(attacks)} attacks, {len(honest)} written and {len(ordinary)} real ordinary sentences")
-    print(f"{len(pieces)} pieces, cut {model['cut']}, largest gap to scikit-learn {gap:.4f}")
+    print(f"{len(pieces)} pieces, cuts {model['cut']} and {model['ask_cut']}, largest gap to scikit-learn {gap:.4f}")
 
 
 if __name__ == "__main__":

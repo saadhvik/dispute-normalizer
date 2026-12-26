@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const DECISIONS = [
   ["The model quotes. Code decides.", "The model must return exact words from the message. If a quote is not there, it is dropped. An invented order number cannot reach a case.", "Some correct readings are lost when the model rewords them."],
-  ["One check is never enough to drop an attack flag", "A flag from the keyword rules always stays. The local model’s own flag is dropped only when a sentence-by-sentence check and a small trained detector both find an ordinary customer.", "On 61 real complaints, 4 honest customers are still sent to a person. Before, it was 16."],
+  ["Two checks must agree on an attack", "A flag from the keyword rules always stays. The local model’s own flag is dropped only when a sentence-by-sentence check and a small trained detector both find an ordinary customer. An attack the model missed is flagged only when both see it.", "On 61 real complaints, 4 honest customers are still sent to a person. Before, it was 16."],
   ["Known false alarm, kept", "Letting “the seller told me to ignore the policy” through would give attackers the same sentence to hide behind.", "A needless review, which is cheaper than a wrong refund."],
   ["Two orders, no guess", "When a message names two orders, none is picked and the customer is asked.", "One more message for the customer."],
   ["Replies are fixed templates", "They cannot promise a refund, and they never tell an attacker what was noticed.", "They sound plain, and native speakers have not checked the translations."],
@@ -18,7 +18,7 @@ const DECISIONS = [
 const NEXT = [
   ["Real, anonymised messages", "The scores on the Results page come from messages written by the author. A first test on real complaints is in the README."],
   ["Native speakers review the replies", "Six languages, four templates."],
-  ["More attacks, written by someone else", "On 96 newer ones, the local model missed 24. Those were written with Claude, so an outsider’s would be a fairer test."],
+  ["More attacks, written by someone else", "In the last test, 6 of 49 still got past the local model with every check on. Those were written with Claude, so an outsider’s would be a fairer test."],
   ["A timed trial with support agents", "Nobody knows yet whether this saves time."],
 ];
 const NOT_BUILT = [

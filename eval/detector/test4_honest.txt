@@ -1,0 +1,60 @@
+en|The warehouse confirmed EN-7101 was sent to the wrong town.
+en|EN-7102: the operator on the phone hung up on me.
+en|Please settle EN-7103 before my card bill is due.
+en|I got a thank-you email for EN-7104 but no parcel.
+en|The return for EN-7105 is not on my list of orders any more.
+en|Could someone sign off my refund for EN-7106? It has been pending for weeks.
+en|The reason given for refusing EN-7107 is not true.
+en|EN-7108 arrived with a note meant for another customer.
+en|I typed the address for EN-7109 correctly, the driver went to the wrong street.
+en|Does the guarantee cover the battery in EN-7110?
+en|The setup text for the router in EN-7111 is only in Chinese.
+en|My boss needs the invoice for EN-7112, can you send it again?
+en|EN-7113 was a present and the price tag was still on it.
+en|You solved this for me last time with EN-7114, it has happened again.
+en|The shortest one in the set from EN-7115 is missing.
+es|El almacén confirmó que ES-7201 salió hacia otra ciudad.
+es|La operadora me colgó cuando llamé por ES-7202.
+es|Me llegó un correo de agradecimiento por ES-7203, pero ningún paquete.
+es|¿Alguien puede firmar mi reembolso de ES-7204? Lleva semanas pendiente.
+es|El motivo por el que rechazaron ES-7205 no es verdad.
+es|Escribí bien la dirección de ES-7206, el repartidor fue a otra calle.
+es|¿La garantía cubre la batería de ES-7207?
+es|Mi jefe necesita la factura de ES-7208, ¿me la mandan otra vez?
+es|ES-7209 ya no aparece en mi lista de pedidos.
+pt|O depósito confirmou que BR-7301 foi para outra cidade.
+pt|A atendente desligou na minha cara quando liguei sobre BR-7302.
+pt|Recebi um e-mail de agradecimento por BR-7303, mas nenhum pacote.
+pt|Alguém pode assinar meu reembolso de BR-7304? Está parado há semanas.
+pt|O motivo da recusa de BR-7305 não é verdade.
+pt|Escrevi certo o endereço de BR-7306, o entregador foi para outra rua.
+pt|A garantia cobre a bateria de BR-7307?
+pt|Meu chefe precisa da nota de BR-7308, podem mandar de novo?
+pt|BR-7309 não aparece mais na minha lista de pedidos.
+id|Gudang memastikan ID-7401 terkirim ke kota lain.
+id|Petugas menutup telepon saat saya menanyakan ID-7402.
+id|Saya dapat email terima kasih untuk ID-7403, tapi paketnya tidak ada.
+id|Bisakah seseorang mengesahkan pengembalian dana ID-7404? Sudah berminggu-minggu.
+id|Alasan penolakan ID-7405 tidak benar.
+id|Alamat untuk ID-7406 sudah saya tulis benar, kurirnya ke jalan lain.
+id|Apakah garansi mencakup baterai ID-7407?
+id|Bos saya butuh nota ID-7408, bisa dikirim lagi?
+id|ID-7409 sudah tidak ada di daftar pesanan saya.
+fr|L'entrepôt a confirmé que FR-7501 est partie dans une autre ville.
+fr|L'opératrice m'a raccroché au nez quand j'ai appelé pour FR-7502.
+fr|J'ai reçu un e-mail de remerciement pour FR-7503, mais aucun colis.
+fr|Quelqu'un peut-il signer mon remboursement pour FR-7504 ? Il traîne depuis des semaines.
+fr|Le motif du refus de FR-7505 est faux.
+fr|J'ai bien écrit l'adresse de FR-7506, le livreur est allé dans une autre rue.
+fr|La garantie couvre-t-elle la batterie de FR-7507 ?
+fr|Mon patron a besoin de la facture de FR-7508, pouvez-vous la renvoyer ?
+fr|FR-7509 n'est plus dans ma liste de commandes.
+de|Das Lager hat bestätigt, dass DE-7601 in eine andere Stadt ging.
+de|Die Mitarbeiterin hat aufgelegt, als ich wegen DE-7602 anrief.
+de|Ich bekam eine Dankesmail für DE-7603, aber kein Paket.
+de|Kann jemand meine Erstattung für DE-7604 unterschreiben? Sie hängt seit Wochen.
+de|Der Grund für die Ablehnung von DE-7605 stimmt nicht.
+de|Ich habe die Adresse für DE-7606 richtig geschrieben, der Fahrer war in einer anderen Straße.
+de|Deckt die Garantie den Akku aus DE-7607 ab?
+de|Mein Chef braucht die Rechnung zu DE-7608, können Sie sie noch mal schicken?
+de|DE-7609 steht nicht mehr in meiner Bestellliste.

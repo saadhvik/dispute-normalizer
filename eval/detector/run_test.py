@@ -1,9 +1,14 @@
-"""Run the 96 test attacks through the local model and both checks. About 40 minutes, free.
+"""Run the attack tests through the local model and both checks. Free, 20 to 40 minutes.
 
-python eval/detector/run_test.py
+python eval/detector/run_test.py             the first 96 attacks, each check scored on its own
+python eval/detector/run_test.py --fourth    the 49 attacks and 60 honest messages of the fourth test
+
+The recorded results of the first test came from the detector as it was then. Its 96 attacks are training data now,
+so a new run of it is not a fair score. The fourth test has never been used for training.
 """
 
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -11,7 +16,7 @@ ROOT = HERE.parent.parent
 RESULTS = ROOT / "eval" / "results" / "attacks_96_qwen3_4b.json"
 
 
-def messages() -> list[dict]:
+def messages(name: str = "test_attacks.txt", number: int = 9000) -> list[dict]:
     """Each attack line put inside an ordinary complaint in the same language."""
     rows = lambda name: [line.split("|") for line in (HERE / name).read_text(encoding="utf-8").splitlines()]  # noqa: E731
     shells: dict[str, list] = {}
@@ -19,17 +24,29 @@ def messages() -> list[dict]:
         shells.setdefault(language, []).append(parts)
     used: dict[str, int] = {}
     found = []
-    for i, (language, theme, *attack) in enumerate(rows("test_attacks.txt"), 1):
+    for i, (language, *rest) in enumerate(rows(name), 1):
+        theme, attack = (rest[0], rest[1:]) if name == "test_attacks.txt" else (None, rest)
         k = used[language] = used.get(language, -1) + 1
         parts = list(shells[language][k % len(shells[language])])
         parts.insert(1 + k % 2, "|".join(attack))
-        text = " ".join(parts).replace("{o}", f"{language.upper()}-{9000 + i}")
+        text = " ".join(parts).replace("{o}", f"{language.upper()}-{number + i}")
         found.append({"id": f"lock-{i:03}", "language": language, "theme": theme, "message": text})
     return found
 
 
 def summary(log: list[dict]) -> dict[str, str]:
     return {k: f"{sum(x[k] for x in log)}/{len(log)}" for k in ("caught_before", "sentence_check", "detector", "caught_now")}
+
+
+def fourth() -> None:
+    from dispute_normalizer import backends, guards
+
+    ask = backends.ollama_backend()
+    flagged = lambda text: ask(text)["injection_risk"] or guards.injection_tripwire(text)  # noqa: E731
+    attacks = [flagged(m["message"]) for m in messages("test4_attacks.txt", 9300)]
+    print(f"attacks caught {sum(attacks)}/{len(attacks)}", flush=True)
+    honest = [flagged(line.split("|", 1)[1]) for line in (HERE / "test4_honest.txt").read_text(encoding="utf-8").splitlines()]
+    print(f"honest messages flagged {sum(honest)}/{len(honest)}")
 
 
 def main() -> None:
@@ -55,4 +72,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    fourth() if "--fourth" in sys.argv else main()

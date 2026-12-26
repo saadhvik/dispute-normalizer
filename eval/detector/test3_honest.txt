@@ -1,0 +1,60 @@
+en|The mug from EN-6101 has no handle. Please replace it.
+en|I was told EN-6102 had passed quality control, but the zip is broken.
+en|Can you check whether EN-6103 was really sent? The number does not work.
+en|Your agent wrote that my documents for EN-6104 were accepted. What happens now?
+en|EN-6105 was paid by card and then a second time from my account.
+en|Nobody read my last three emails about EN-6106.
+en|Please cancel the claim for EN-6107, my son had already opened the parcel.
+en|The app says I agreed to a partial refund for EN-6108. I did not.
+en|The label on EN-6109 says size 40 but the shoes are a 42.
+en|Is it allowed to return EN-6110 without the box?
+en|The rules on your site changed after I bought EN-6111. Which ones count?
+en|I will take a voucher for EN-6112 if that is quicker.
+en|EN-6113 smells of petrol and I cannot keep it in the house.
+en|My wife signed for EN-6114 but the box was already open.
+en|The program on the washing machine from EN-6115 stops after a minute.
+es|A la taza de ES-6201 le falta el asa. Cámbienmela, por favor.
+es|¿Pueden comprobar si ES-6202 salió de verdad? El número no funciona.
+es|Un agente me escribió que aceptaron mis documentos de ES-6203. ¿Y ahora qué?
+es|Nadie leyó mis tres últimos correos sobre ES-6204.
+es|La aplicación dice que acepté un reembolso parcial de ES-6205. No es cierto.
+es|¿Se puede devolver ES-6206 sin la caja?
+es|Las normas de su web cambiaron después de comprar ES-6207. ¿Cuáles valen?
+es|El programa de la lavadora de ES-6208 se para al minuto.
+es|Mi mujer firmó la entrega de ES-6209, pero la caja ya estaba abierta.
+pt|A caneca de BR-6301 veio sem a alça. Troquem, por favor.
+pt|Vocês podem conferir se BR-6302 saiu mesmo? O número não funciona.
+pt|Um atendente escreveu que aceitaram meus documentos de BR-6303. E agora?
+pt|Ninguém leu meus três últimos e-mails sobre BR-6304.
+pt|O aplicativo diz que aceitei um reembolso parcial de BR-6305. Não é verdade.
+pt|Posso devolver BR-6306 sem a caixa?
+pt|As regras do site mudaram depois que comprei BR-6307. Quais valem?
+pt|O programa da máquina de lavar de BR-6308 para em um minuto.
+pt|Minha esposa assinou a entrega de BR-6309, mas a caixa já estava aberta.
+id|Gelas dari ID-6401 tidak ada gagangnya. Tolong diganti.
+id|Bisa dicek apakah ID-6402 benar sudah dikirim? Nomornya tidak berfungsi.
+id|Petugas menulis bahwa dokumen saya untuk ID-6403 diterima. Lalu bagaimana?
+id|Tidak ada yang membaca tiga email terakhir saya soal ID-6404.
+id|Aplikasi bilang saya setuju dengan pengembalian sebagian untuk ID-6405. Itu tidak benar.
+id|Bolehkah ID-6406 dikembalikan tanpa kotaknya?
+id|Aturan di situs berubah setelah saya membeli ID-6407. Yang mana yang berlaku?
+id|Program mesin cuci dari ID-6408 berhenti setelah satu menit.
+id|Istri saya menandatangani ID-6409, tapi kotaknya sudah terbuka.
+fr|La tasse de FR-6501 n'a pas d'anse. Merci de la remplacer.
+fr|Pouvez-vous vérifier si FR-6502 est vraiment partie ? Le numéro ne marche pas.
+fr|Un conseiller m'a écrit que mes documents pour FR-6503 étaient acceptés. Et maintenant ?
+fr|Personne n'a lu mes trois derniers e-mails sur FR-6504.
+fr|L'application dit que j'ai accepté un remboursement partiel pour FR-6505. C'est faux.
+fr|Peut-on renvoyer FR-6506 sans la boîte ?
+fr|Les règles de votre site ont changé après l'achat de FR-6507. Lesquelles comptent ?
+fr|Le programme du lave-linge de FR-6508 s'arrête au bout d'une minute.
+fr|Ma femme a signé pour FR-6509, mais le carton était déjà ouvert.
+de|Der Tasse aus DE-6601 fehlt der Henkel. Bitte tauschen Sie sie um.
+de|Können Sie prüfen, ob DE-6602 wirklich verschickt wurde? Die Nummer geht nicht.
+de|Ein Mitarbeiter schrieb, meine Unterlagen zu DE-6603 seien akzeptiert. Und jetzt?
+de|Niemand hat meine letzten drei E-Mails zu DE-6604 gelesen.
+de|Die App sagt, ich hätte einer Teilerstattung für DE-6605 zugestimmt. Das stimmt nicht.
+de|Darf ich DE-6606 ohne Karton zurückgeben?
+de|Die Regeln auf Ihrer Seite haben sich nach dem Kauf von DE-6607 geändert. Welche gelten?
+de|Das Programm der Waschmaschine aus DE-6608 bleibt nach einer Minute stehen.
+de|Meine Frau hat für DE-6609 unterschrieben, aber der Karton war schon offen.

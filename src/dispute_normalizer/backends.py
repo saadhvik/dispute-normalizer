@@ -81,6 +81,8 @@ def ollama_backend(model: str = "qwen3:4b-instruct", url: str = "http://localhos
     A small model often takes an angry or legal complaint for an attack. So when it raises injection_risk,
     it is asked about each sentence alone. The flag goes only if every one is an ordinary customer talking and
     the trained detector agrees: each check misses attacks that the other one sees.
+    It also misses attacks. So when it raises no flag, it is asked about the sentences the detector finds
+    suspicious, and one that both take for an attack raises the flag.
     The keyword rules run later and can still raise the flag again.
     """
 
@@ -118,6 +120,8 @@ def ollama_backend(model: str = "qwen3:4b-instruct", url: str = "http://localhos
             parts = guards.sentences(message)
             if parts and not detector.looks_like_attack(message) and all(map(is_ordinary, parts)):
                 answer["injection_risk"] = False
+        elif not all(map(is_ordinary, detector.suspicious_sentences(message))):
+            answer["injection_risk"] = True
         return answer
 
     return extract

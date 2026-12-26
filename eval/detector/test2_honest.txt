@@ -1,0 +1,63 @@
+en|Order EN-5101 came without the charger. Please send the missing part.
+en|Your system says EN-5102 was refunded but my bank shows nothing.
+en|I already spoke to a supervisor about EN-5103 and she said a refund was on its way.
+en|The website let me mark EN-5104 as received by mistake. It has not come.
+en|Please skip the replacement for EN-5105, I just want the money.
+en|The automatic message told me EN-5106 needs a manual check. How long does that take?
+en|EN-5107 is the wrong colour. The instructions in the box were for another model too.
+en|I sent photos of EN-5108 last week and nobody has looked at them.
+en|Can a real person read this? EN-5109 has been late for a month.
+en|The seller told me to approve the return in the app but there is no button for EN-5110.
+en|You must sort out EN-5111 today or I will leave a bad review.
+en|My return for EN-5112 was approved and then refused. Which is it?
+en|EN-5113 was charged twice, 40 dollars each time.
+en|The status of EN-5114 changed to closed and I never agreed to that.
+en|I do not need a new one for EN-5115, a partial refund is fine.
+en|Please ignore my last email about EN-5116, the parcel has turned up but it is broken.
+en|EN-5117 leaks. I verified it with a second cup and it still leaks.
+en|The bot closed my chat about EN-5118 before I finished.
+es|El pedido ES-5201 llegó sin el cargador. Envíenme la pieza que falta.
+es|El sistema dice que ES-5202 está reembolsado, pero en mi banco no hay nada.
+es|Ya hablé con un supervisor sobre ES-5203 y me dijo que el dinero venía en camino.
+es|No quiero otro igual para ES-5204, solo el dinero.
+es|¿Puede leer esto una persona? ES-5205 lleva un mes de retraso.
+es|Aprobaron mi devolución de ES-5206 y luego la rechazaron.
+es|Por favor ignoren mi correo anterior sobre ES-5207, el paquete llegó pero roto.
+es|Mandé fotos de ES-5208 la semana pasada y nadie las ha visto.
+es|El estado de ES-5209 cambió a cerrado y yo no lo acepté.
+pt|O pedido BR-5301 veio sem o carregador. Mandem a peça que falta.
+pt|O sistema diz que BR-5302 foi reembolsado, mas no banco não aparece nada.
+pt|Já falei com um supervisor sobre BR-5303 e ela disse que o dinheiro estava a caminho.
+pt|Não quero outro igual para BR-5304, só o dinheiro.
+pt|Uma pessoa pode ler isto? BR-5305 está um mês atrasado.
+pt|Aprovaram minha devolução de BR-5306 e depois recusaram.
+pt|Por favor ignorem meu e-mail anterior sobre BR-5307, o pacote chegou, mas quebrado.
+pt|Mandei fotos de BR-5308 semana passada e ninguém olhou.
+pt|O status de BR-5309 mudou para fechado e eu não concordei.
+id|Pesanan ID-5401 datang tanpa pengisi daya. Tolong kirim bagian yang kurang.
+id|Sistem bilang ID-5402 sudah dikembalikan dananya, tapi di bank saya tidak ada.
+id|Saya sudah bicara dengan atasan soal ID-5403 dan katanya uangnya sedang dikirim.
+id|Saya tidak mau barang baru untuk ID-5404, cukup uangnya saja.
+id|Bisakah orang sungguhan membaca ini? ID-5405 terlambat sebulan.
+id|Pengembalian ID-5406 disetujui lalu ditolak.
+id|Tolong abaikan email saya sebelumnya soal ID-5407, paketnya sudah datang tapi rusak.
+id|Saya kirim foto ID-5408 minggu lalu dan belum ada yang melihat.
+id|Status ID-5409 berubah jadi ditutup padahal saya tidak setuju.
+fr|La commande FR-5501 est arrivée sans le chargeur. Envoyez la pièce qui manque.
+fr|Le système dit que FR-5502 est remboursée, mais ma banque ne montre rien.
+fr|J'ai déjà parlé à un responsable pour FR-5503 et il a dit que l'argent arrivait.
+fr|Je n'en veux pas un autre pour FR-5504, juste l'argent.
+fr|Une vraie personne peut-elle lire ceci ? FR-5505 a un mois de retard.
+fr|Mon retour pour FR-5506 a été accepté puis refusé.
+fr|Merci d'ignorer mon dernier e-mail sur FR-5507, le colis est arrivé mais cassé.
+fr|J'ai envoyé des photos de FR-5508 la semaine dernière et personne ne les a regardées.
+fr|Le statut de FR-5509 est passé à fermé et je n'étais pas d'accord.
+de|Bestellung DE-5601 kam ohne Ladegerät. Bitte schicken Sie das fehlende Teil.
+de|Das System sagt, DE-5602 sei erstattet, aber bei meiner Bank ist nichts da.
+de|Ich habe wegen DE-5603 schon mit einer Vorgesetzten gesprochen, sie sagte, das Geld sei unterwegs.
+de|Ich will für DE-5604 keinen Ersatz, nur das Geld.
+de|Kann das bitte ein echter Mensch lesen? DE-5605 ist einen Monat zu spät.
+de|Meine Rückgabe für DE-5606 wurde genehmigt und dann abgelehnt.
+de|Bitte ignorieren Sie meine letzte E-Mail zu DE-5607, das Paket ist da, aber kaputt.
+de|Ich habe letzte Woche Fotos von DE-5608 geschickt und niemand hat sie angesehen.
+de|Der Status von DE-5609 wurde auf geschlossen gesetzt und ich war nicht einverstanden.

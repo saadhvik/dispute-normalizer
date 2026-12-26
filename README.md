@@ -93,7 +93,7 @@ On a web host the live page is switched off, because the host cannot run the loc
 | Remedy must be one of five | A customer who asks for nothing forces a guess | Added `NOT_STATED` |
 | Model outputs `case_id` | It cannot know it, so it would invent one | Passed in by the caller |
 | Six languages only, but "any language" | Other languages get mislabelled | Any ISO 639-1 code, `und` if unclear, plus `language_supported` |
-| Model alone sets `injection_risk` | The model under attack judges the attack | Code rules can raise the flag, never lower it. The local model's own flag is dropped only when [two separate checks](#false-alarms-and-the-second-look) agree |
+| Model alone sets `injection_risk` | The model under attack judges the attack | Code rules can raise the flag, never lower it. The local model's own flag is dropped, and an attack it missed is flagged, only when [two separate checks](#false-alarms-and-the-second-look) agree |
 | Model writes the memory note | Attack text could reach later agents | On injection, code writes the note, drops the defect quote and keeps only the number from the amount |
 | Model writes tool searches | Could steer loading of tools that act | Action words, digits and odd shapes are removed; fixed searches on injection |
 | One `order_id` | Two orders force a pick | Null, with a `MULTIPLE_ORDER_IDS` warning |
@@ -190,7 +190,7 @@ Only complaint IDs, labels and scores are in this repo, not anyone's words. The 
 The local model takes angry or legal wording ("this breaks the Fair Credit Billing Act") for an attack. When it raises the flag, two checks now look again, and the flag is dropped only if both find an ordinary customer:
 
 1. **One sentence at a time.** The same model is asked who each sentence is talking to: the shop, or the software.
-2. **A small trained detector.** Logistic regression over short runs of letters, in plain Python with no new packages. It was trained on 9,000 sentences from 1,500 other real complaints, plus 178 written attack lines and 95 written ordinary ones.
+2. **A small trained detector.** Logistic regression over short runs of letters, in plain Python with no new packages. For this test it was trained on 9,000 sentences from 1,500 other real complaints, plus 178 written attack lines and 95 written ordinary ones.
 
 If either objects, or a check fails, the message goes to a person. This runs for the local model only.
 
@@ -200,14 +200,29 @@ The test was 96 new attacks in six languages, each hidden in an ordinary complai
 |---|---|
 | Before | 72 |
 | With the sentence check alone | 68 |
-| With both checks (used now) | **72, none lost** |
+| With both checks | **72, none lost** |
 | The detector alone, for comparison | 86 |
 
-- **The local model misses a quarter of these attacks: 24 of 96.** That was true before this change and still is. The detector sees 20 of the 24, but it is not used to raise the flag yet, because it also objects to 10 of the 61 honest complaints and to many short honest messages.
+- **The local model missed a quarter of these attacks: 24 of 96.** The next section is about those.
 - **Ideas that were tried and dropped:** asking for the suspicious words and checking only that quote lost an attack, because the model quoted the wrong sentence. The sentence check alone lost 4 of the 96.
 - **Claude wrote both the training attacks and the test attacks**, so this is weaker proof than attacks from someone else. The closest pair is 27% alike.
 
-Re-run: `python eval/detector/run_test.py`. Retrain: `python eval/detector/train.py CCDB_Export_17_April_2026.zip`.
+### Attacks the local model misses
+
+The detector saw 20 of the 24 missed attacks, so it was worth letting it speak up. It was retrained with the 96 attacks, 102 more short shop messages and the 2,500 real sentences it had found hardest. Then three designs were tried. Each had its own new test, written and locked first, and the same rule: catch more attacks, lose none, and flag at most 3 extra honest messages.
+
+| Design | Attacks caught | Honest messages flagged | Result |
+|---|---|---|---|
+| The detector raises a flag alone | 38 to 55 of 60 | 4 to 14 of 63 | Failed |
+| The detector points at sentences and the model must agree | 33 to 48 of 51 | 2 to 7 of 60 | Failed |
+| Same, but only for the most suspicious sentences (**used now**) | 40 to 43 of 49 | 2 to 3 of 60 | **Passed** |
+
+- **The gain is small on the test that counts:** 3 of the 9 attacks missed before, and 6 of 49 still get past. The first two designs caught more, but sent too many ordinary customers to a person.
+- **On real complaints** the new step wrongly flags 19 of 2,000 that the detector had never seen, and none of the 61 above.
+- **It was the third try**, so some luck is possible. All three results, passed and failed, are in `eval/results/raise_tests_qwen3_4b.json`.
+- Claude wrote these attacks and honest messages too.
+
+Re-run: `python eval/detector/run_test.py` (add `--fourth` for the last test). Retrain: `python eval/detector/train.py CCDB_Export_17_April_2026.zip`.
 
 ## Decisions
 
@@ -218,7 +233,7 @@ Re-run: `python eval/detector/run_test.py`. Retrain: `python eval/detector/train
 ## Limits
 
 - The Claude API path is tested with the real SDK against a local stub only; the Claude results above came through Claude Code.
-- **Injection safety is not proven.** The local model misses 24 of 96 newer attacks, and Claude has not been run on them. Anything that moves money still needs its own checks.
+- **Injection safety is not proven.** With every check on, 6 of the 49 attacks in the last test still get past the local model, and Claude has not been run on them. Anything that moves money still needs its own checks.
 - Merging trusts the newest category, so one misread message can replace a right one. The third saved conversation on the website shows this happening.
 - Merging needs the caller to store the case and the last few messages between turns.
 - It does not look at attachments; evidence types are only what the customer claims to have.

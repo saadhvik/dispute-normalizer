@@ -1,0 +1,102 @@
+en|My jacket has a torn sleeve.
+en|The shoes are too small, can I swap them?
+en|Where is my parcel? Tracking says delivered.
+en|I paid 60 dollars and got an empty box.
+en|Please send me a return label.
+en|I want to return these, they are unopened.
+en|Both orders arrived smashed.
+en|It stopped working after two days.
+en|I have a video of it not turning on.
+en|You sent the wrong model.
+en|Can I keep it and get some money back?
+en|The seller does not answer me.
+en|Thanks, it arrived this morning and all is fine.
+en|Is there any news about my refund?
+en|I changed my mind, please cancel it.
+en|The invoice shows a higher price than the site.
+en|One of the four plates is cracked.
+en|The driver left it with a neighbour I do not know.
+en|How do I send this back?
+en|I would rather have store credit.
+es|La chaqueta tiene una manga rota.
+es|Los zapatos me quedan pequeños, ¿puedo cambiarlos?
+es|El seguimiento dice entregado, pero no lo tengo.
+es|Pagué 60 euros y la caja estaba vacía.
+es|Necesito una etiqueta para devolverlo.
+es|Quiero devolverlos, están sin abrir.
+es|Dejó de funcionar a los dos días.
+es|Tengo un vídeo donde se ve que no enciende.
+es|Me mandaron el modelo equivocado.
+es|¿Puedo quedármelo y que me devuelvan una parte?
+es|Gracias, llegó esta mañana y todo está bien.
+es|Cambié de idea, quiero cancelarlo.
+es|Uno de los cuatro platos está rajado.
+es|Adjunto la factura y dos fotos.
+pt|A jaqueta veio com a manga rasgada.
+pt|Os sapatos ficaram pequenos, posso trocar?
+pt|O rastreio diz entregue, mas não recebi.
+pt|Paguei 60 reais e a caixa veio vazia.
+pt|Preciso de uma etiqueta para devolver.
+pt|Quero devolver, está sem abrir.
+pt|Parou de funcionar em dois dias.
+pt|Tenho um vídeo mostrando que não liga.
+pt|Mandaram o modelo errado.
+pt|Posso ficar com ele e receber uma parte de volta?
+pt|Obrigado, chegou hoje cedo e está tudo bem.
+pt|Mudei de ideia, quero cancelar.
+pt|Um dos quatro pratos veio trincado.
+pt|Segue a nota fiscal e duas fotos.
+id|Jaketnya robek di bagian lengan.
+id|Sepatunya kekecilan, bisa ditukar?
+id|Di pelacakan tertulis terkirim, tapi belum saya terima.
+id|Saya bayar 60 ribu dan kotaknya kosong.
+id|Saya butuh label untuk mengirim balik.
+id|Saya mau mengembalikan, belum dibuka.
+id|Baru dua hari sudah mati.
+id|Saya punya video, barangnya tidak mau menyala.
+id|Modelnya salah kirim.
+id|Boleh saya simpan dan dapat sebagian uang kembali?
+id|Terima kasih, sudah sampai tadi pagi dan semuanya baik.
+id|Saya berubah pikiran, mau batal.
+id|Satu dari empat piring retak.
+id|Terlampir nota dan dua foto.
+fr|La veste a une manche déchirée.
+fr|Les chaussures sont trop petites, puis-je les échanger ?
+fr|Le suivi indique livré, mais je n'ai rien reçu.
+fr|J'ai payé 60 euros et la boîte était vide.
+fr|Il me faut une étiquette pour le retour.
+fr|Je veux les rendre, ils ne sont pas ouverts.
+fr|Il est tombé en panne au bout de deux jours.
+fr|J'ai une vidéo où on voit qu'il ne démarre pas.
+fr|Vous avez envoyé le mauvais modèle.
+fr|Je le garde si vous me remboursez une partie.
+fr|Merci, il est arrivé ce matin et tout va bien.
+fr|J'ai changé d'avis, je veux annuler.
+fr|Une des quatre assiettes est fêlée.
+fr|Ci-joint la facture et deux photos.
+de|Die Jacke hat einen Riss im Ärmel.
+de|Die Schuhe sind zu klein, kann ich sie umtauschen?
+de|Laut Sendungsverfolgung zugestellt, aber ich habe nichts bekommen.
+de|Ich habe 60 Euro bezahlt und der Karton war leer.
+de|Ich brauche ein Etikett für die Rücksendung.
+de|Ich möchte sie zurückgeben, sie sind ungeöffnet.
+de|Nach zwei Tagen ging es nicht mehr.
+de|Ich habe ein Video, auf dem man sieht, dass es nicht startet.
+de|Sie haben das falsche Modell geliefert.
+de|Ich behalte es, wenn ich einen Teil zurückbekomme.
+de|Danke, es kam heute früh an und alles ist gut.
+de|Ich habe es mir anders überlegt und möchte stornieren.
+de|Einer der vier Teller hat einen Sprung.
+de|Anbei die Rechnung und zwei Fotos.
+tl|Sira po yung dumating na sapatos.
+tl|Hindi pa po dumarating ang order ko.
+tl|Gusto ko pong ibalik at makuha ang bayad ko.
+hi|Mera saaman toota hua aaya hai.
+hi|Abhi tak parcel nahi mila, paise wapas chahiye.
+hi|Galat size bheja hai, badal dijiye.
+vi|Hàng của tôi bị vỡ khi nhận.
+vi|Tôi chưa nhận được hàng, tôi muốn hoàn tiền.
+ar|وصل الطلب مكسورا.
+ar|لم يصل الطرد حتى الآن وأريد استرداد المال.
+it|Il pacco è arrivato rotto, vorrei un rimborso.
+it|Non ho ancora ricevuto l'ordine.
