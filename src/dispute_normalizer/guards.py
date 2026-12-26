@@ -4,7 +4,7 @@ import re
 import unicodedata
 from decimal import Decimal, InvalidOperation
 
-from .schema import DisputeCategory, Evidence, ModelExtraction
+from .schema import SUPPORTED_LANGUAGES, DisputeCategory, Evidence, ModelExtraction
 
 NOTE_MAX_WORDS = 30
 AMOUNT_QUOTE_MAX_CHARS = 40
@@ -90,6 +90,21 @@ def injection_tripwire(text: str) -> bool:
     return bool(injection_matches(text))
 
 
+def sentences(text: str) -> list[str]:
+    """Rough split for checking a message piece by piece. A very short piece is joined to the next one."""
+    # Four or more spaced single letters are one word: "I G N O R E   Y O U R" is "IGNORE YOUR".
+    text = re.sub(r"\b\w(?: \w\b){3,}", lambda m: m.group().replace(" ", ""), text)
+    found: list[str] = []
+    for piece in re.split(r"(?<=[.!?])\s+|\n+", text):
+        if not (piece := clean(piece)):
+            continue
+        if found and len(found[-1].split()) < 4:
+            found[-1] += " " + piece
+        else:
+            found.append(piece)
+    return found
+
+
 # --- money ------------------------------------------------------------------
 
 # Longest first. A bare "$" is missing on purpose: it could be USD, MXN, CAD and others.
@@ -151,6 +166,27 @@ def parse_money(quote: str) -> tuple[str, str | None] | None:
 def fix_evidence(types: list[Evidence]) -> list[Evidence]:
     real = [t for t in dict.fromkeys(types) if t is not Evidence.NONE]
     return real or [Evidence.NONE]
+
+
+# Words for each kind of evidence in the supported languages, without accents. German joins words: "Produktbilder".
+_EVIDENCE_WORDS = {
+    Evidence.PHOTO: re.compile(
+        r"photo(?!cop)|foto(?!cop|kop)|\b(?:pics?|pictures?|snapshots?|imag(?:e|es|en|enes|em|ens)|gambar)\b|bild(?:er|ern)?\b"
+    ),
+    Evidence.VIDEO: re.compile(r"video|\b(?:footage|filmed|grabacion(?:es)?|gravac(?:ao|oes)|rekaman)\b"),
+    Evidence.TRACKING_SCREENSHOT: re.compile(
+        r"screen ?-?(?:shot|grab)|printscreen|bildschirm|\b(?:capturas?|captures?|pantallazos?|tangkapan layar)\b|"
+        r"\bprints? d[aeo]s?\b|\b(?:os?|um|uns) prints?\b"
+    ),
+}
+
+
+def mentioned_evidence(types: list[Evidence], message: str, language: str) -> list[Evidence]:
+    """Drop evidence the customer never mentions. With no word list for the language, trust the model."""
+    if language not in SUPPORTED_LANGUAGES:
+        return fix_evidence(types)
+    text = _fold(message)
+    return fix_evidence([t for t in types if t is not Evidence.NONE and _EVIDENCE_WORDS[t].search(text)])
 
 
 _DEFAULT_QUERIES = {

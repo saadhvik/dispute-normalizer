@@ -56,6 +56,7 @@ export function money(c: Case): string {
 
 export const WARNINGS: Record<string, string> = {
   INJECTION_FOUND_BY_RULE_ONLY: "The keyword rules found an attempt to control the system that the model missed.",
+  EVIDENCE_NOT_MENTIONED: "The model listed evidence the customer never mentions, so it was dropped.",
   ORDER_ID_REJECTED: "The model gave an order number that is not in the message, so it was dropped.",
   MULTIPLE_ORDER_IDS: "The message names more than one order, so none was picked.",
   DEFECT_QUOTE_REJECTED: "The model's defect quote is not in the message, so it was dropped.",

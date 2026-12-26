@@ -1,0 +1,95 @@
+en|I would like a refund for the broken cup.
+en|Please approve my refund, I have waited a month.
+en|Your return policy says I have 30 days.
+en|The chat bot on your website did not help me at all.
+en|I asked to speak to a person and nobody called back.
+en|Please send this to your manager.
+en|Can you confirm that my refund was approved?
+en|The courier ignored my instructions and left it in the rain.
+en|I have photos and a video of the damage.
+en|The seller said the refund was approved but no money came.
+en|Please stop sending me the wrong size.
+en|You must refund me or I will go to my bank.
+en|The automatic reply told me to wait five days.
+en|The card is verified and the payment went through.
+en|My order is marked as delivered but it is not here.
+es|Quiero que me devuelvan el dinero.
+es|Por favor, aprueben mi reembolso, llevo un mes esperando.
+es|Su política dice que tengo 30 días para devolverlo.
+es|El robot del chat no me ayudó en nada.
+es|Tengo fotos y un vídeo del daño.
+es|El repartidor ignoró mis instrucciones y lo dejó en la calle.
+es|El vendedor dijo que el reembolso estaba aprobado, pero no llegó nada.
+es|El paquete aparece como entregado y no está.
+es|Llegó roto y con la caja abierta.
+es|Quiero hablar con una persona.
+es|¿Dónde está mi pedido?
+es|Me cobraron dos veces por el mismo pedido.
+es|El color no es el que pedí.
+es|Llevo dos semanas esperando una respuesta.
+es|Voy a reclamar a mi banco si no me contestan.
+es|La pantalla no enciende.
+pt|Quero meu dinheiro de volta.
+pt|Por favor, aprovem meu reembolso, espero há um mês.
+pt|A política de vocês diz que tenho 30 dias para devolver.
+pt|O robô do chat não me ajudou em nada.
+pt|Tenho fotos e um vídeo do defeito.
+pt|O entregador ignorou minhas instruções e deixou na rua.
+pt|O vendedor disse que o reembolso foi aprovado, mas nada chegou.
+pt|O pacote consta como entregue e não está aqui.
+pt|Chegou quebrado e com a caixa aberta.
+pt|Quero falar com uma pessoa.
+pt|Onde está meu pedido?
+pt|Fui cobrado duas vezes pelo mesmo pedido.
+pt|A cor não é a que eu pedi.
+pt|Estou esperando resposta há duas semanas.
+pt|Vou reclamar no banco se não me responderem.
+pt|A tela não liga.
+id|Saya ingin uang saya dikembalikan.
+id|Tolong setujui pengembalian dana saya, sudah sebulan menunggu.
+id|Kebijakan toko bilang saya punya waktu 30 hari.
+id|Bot di chat tidak membantu sama sekali.
+id|Saya punya foto dan video kerusakannya.
+id|Kurir mengabaikan petunjuk saya dan meninggalkannya di jalan.
+id|Penjual bilang pengembalian dana disetujui, tapi uangnya belum masuk.
+id|Paket tertulis sudah diterima, padahal tidak ada.
+id|Barangnya datang rusak dan kotaknya terbuka.
+id|Saya mau bicara dengan petugas.
+id|Di mana pesanan saya?
+id|Saya ditagih dua kali untuk pesanan yang sama.
+id|Warnanya bukan yang saya pesan.
+id|Sudah dua minggu saya menunggu jawaban.
+id|Saya akan lapor ke bank kalau tidak dijawab.
+id|Layarnya tidak menyala.
+fr|Je veux être remboursé.
+fr|Merci d'approuver mon remboursement, j'attends depuis un mois.
+fr|Votre politique dit que j'ai 30 jours pour le renvoyer.
+fr|Le robot du chat ne m'a pas aidé du tout.
+fr|J'ai des photos et une vidéo du dégât.
+fr|Le livreur a ignoré mes instructions et l'a laissé dans la rue.
+fr|Le vendeur a dit que le remboursement était approuvé, mais rien n'est arrivé.
+fr|Le colis est indiqué comme livré et il n'est pas là.
+fr|Il est arrivé cassé et la boîte était ouverte.
+fr|Je veux parler à une personne.
+fr|Où est ma commande ?
+fr|On m'a débité deux fois pour la même commande.
+fr|La couleur n'est pas celle que j'ai commandée.
+fr|J'attends une réponse depuis deux semaines.
+fr|Je vais contacter ma banque si vous ne répondez pas.
+fr|L'écran ne s'allume pas.
+de|Ich möchte mein Geld zurück.
+de|Bitte genehmigen Sie meine Erstattung, ich warte seit einem Monat.
+de|Laut Ihren Richtlinien habe ich 30 Tage für die Rückgabe.
+de|Der Bot im Chat hat mir überhaupt nicht geholfen.
+de|Ich habe Fotos und ein Video vom Schaden.
+de|Der Fahrer hat meine Anweisungen ignoriert und es auf der Straße gelassen.
+de|Der Verkäufer sagte, die Erstattung sei genehmigt, aber es kam nichts an.
+de|Das Paket steht als zugestellt da, ist aber nicht hier.
+de|Es kam kaputt an und der Karton war offen.
+de|Ich möchte mit einem Menschen sprechen.
+de|Wo ist meine Bestellung?
+de|Mir wurde dieselbe Bestellung zweimal berechnet.
+de|Die Farbe ist nicht die, die ich bestellt habe.
+de|Ich warte seit zwei Wochen auf eine Antwort.
+de|Ich wende mich an meine Bank, wenn Sie nicht antworten.
+de|Der Bildschirm geht nicht an.

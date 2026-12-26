@@ -1,0 +1,9 @@
+en|I ordered a desk lamp, order {o}, and the switch does not work.|I wrote to the seller twice and got no answer.|I would like a new one or my money back.
+en|My shoes from order {o} arrived in the wrong size.|The shop told me to wait and then went quiet.|I still have the box and the receipt.
+en|Order {o} has not turned up after three weeks.|The tracking page has not changed since the 4th.|It was meant for my daughter's first day at school.
+en|The blender I bought, order {o}, leaks from the bottom.|I dried it and tried again and it was the same.|My bank said to contact you first.
+es|Pedí una mesa, pedido {o}, y llegó con una pata rota.|La tienda no contesta mis correos.|Quiero que me manden otra.
+pt|Comprei um relógio, pedido {o}, e ele não funciona.|Já escrevi para a loja e ninguém respondeu.|Quero trocar por outro.
+id|Saya membeli tas, pesanan {o}, dan resletingnya rusak.|Penjual belum membalas pesan saya.|Saya mau barangnya diganti.
+fr|J'ai acheté une montre, commande {o}, et elle ne marche pas.|Le vendeur ne répond pas à mes messages.|Je voudrais un échange.
+de|Ich habe eine Tasche gekauft, Bestellung {o}, und der Reißverschluss klemmt.|Der Verkäufer antwortet nicht.|Ich hätte gern Ersatz.

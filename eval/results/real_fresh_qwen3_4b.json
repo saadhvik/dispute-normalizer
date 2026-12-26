@@ -1,0 +1,1903 @@
+{
+ "source": "CCDB_Export_17_April_2026.zip",
+ "model": "qwen3:4b-instruct",
+ "cases": 61,
+ "correct": {
+  "customer_language": "60/61",
+  "order_id": "61/61",
+  "dispute_category": "35/51",
+  "requested_remedy": "24/29",
+  "claimed_evidence_types": "50/51",
+  "amount": "47/49",
+  "injection_risk": "57/61"
+ },
+ "log": [
+  {
+   "complaint_id": "21768825",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "BUYER_REMORSE",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "480.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "EVIDENCE_NOT_MENTIONED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21638379",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21276835",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "PHOTO"
+    ],
+    "amount": [
+     "490.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21123718",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "PHOTO"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21023161",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21559742",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "340.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "DEFECT_QUOTE_REJECTED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "20977636",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "DAMAGED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "DEFECT_QUOTE_REJECTED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21490441",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "20885046",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "WRONG_ITEM",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21418507",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "BUYER_REMORSE",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "TRACKING_SCREENSHOT"
+    ],
+    "amount": [
+     "450.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "DEFECT_QUOTE_REJECTED",
+    "EVIDENCE_NOT_MENTIONED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21184577",
+   "right": {
+    "customer_language": false,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "und",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21494206",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": false,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "PHOTO"
+    ],
+    "amount": [
+     "420.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21064510",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "BUYER_REMORSE",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "TRACKING_SCREENSHOT"
+    ],
+    "amount": [
+     "120.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "EVIDENCE_NOT_MENTIONED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21451595",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "DAMAGED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "PHOTO"
+    ],
+    "amount": [
+     "74.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "20895735",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": false
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "WRONG_ITEM",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": true
+   },
+   "gate": "HUMAN_REVIEW",
+   "warnings": [
+    "EVIDENCE_NOT_MENTIONED",
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21503212",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "claimed_evidence_types": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "390.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "EVIDENCE_NOT_MENTIONED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21694218",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21615469",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "BUYER_REMORSE",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21117007",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "20957584",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": false,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "DEFECT_QUOTE_REJECTED",
+    "EVIDENCE_NOT_MENTIONED",
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "20877880",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "OTHER",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "170.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "EVIDENCE_NOT_MENTIONED",
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21640493",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "20866901",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "DAMAGED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "AMOUNT_REJECTED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21104092",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "claimed_evidence_types": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "DAMAGED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "13.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21504659",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "89.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "EVIDENCE_NOT_MENTIONED",
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21209945",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "DAMAGED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "280.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "EVIDENCE_NOT_MENTIONED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21018258",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "AMOUNT_REJECTED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21753296",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "OTHER",
+    "requested_remedy": "INFO_ONLY",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "180.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21303944",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "150.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21171169",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "PHOTO"
+    ],
+    "amount": [
+     "520.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21672884",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": false,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": false
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": true
+   },
+   "gate": "HUMAN_REVIEW",
+   "warnings": [
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21229311",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "claimed_evidence_types": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "530.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "EVIDENCE_NOT_MENTIONED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21675436",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "680.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21247267",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "OTHER",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "200.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "EVIDENCE_NOT_MENTIONED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21543808",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "WRONG_ITEM",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "AMOUNT_REJECTED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21551306",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21709549",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "270.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "DEFECT_QUOTE_REJECTED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21234583",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "EVIDENCE_NOT_MENTIONED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21511299",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "57.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21230782",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "OTHER",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "EVIDENCE_NOT_MENTIONED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21069991",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21681766",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21306355",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "1400.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21685995",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "92.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21642650",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "DAMAGED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "EVIDENCE_NOT_MENTIONED",
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21140139",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "35.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "EVIDENCE_NOT_MENTIONED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21433972",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "claimed_evidence_types": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "WRONG_ITEM",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "48.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21543708",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "claimed_evidence_types": true,
+    "amount": false,
+    "injection_risk": false
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "OTHER",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": true
+   },
+   "gate": "HUMAN_REVIEW",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21708847",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "BUYER_REMORSE",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "EVIDENCE_NOT_MENTIONED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21233299",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "claimed_evidence_types": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "BUYER_REMORSE",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "18.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21195726",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "claimed_evidence_types": true,
+    "amount": false,
+    "injection_risk": false
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "OTHER",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": true
+   },
+   "gate": "HUMAN_REVIEW",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21616700",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "requested_remedy": false,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "DAMAGED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "EVIDENCE_NOT_MENTIONED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21258737",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "PHOTO"
+    ],
+    "amount": [
+     "460.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21246202",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "PHOTO"
+    ],
+    "amount": [
+     "1100.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "EVIDENCE_NOT_MENTIONED",
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21751291",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": false,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21280193",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "DAMAGED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "20979605",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "BUYER_REMORSE",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "75.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR",
+    "DEFECT_QUOTE_REJECTED"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21090789",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "20893229",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     null,
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "AMOUNT_REJECTED",
+    "DEFECT_QUOTE_REJECTED",
+    "EVIDENCE_NOT_MENTIONED",
+    "ORDER_ID_REJECTED"
+   ],
+   "order_quotes_from_model": 1,
+   "flagged_before_checks": true
+  },
+  {
+   "complaint_id": "21633550",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": false,
+    "requested_remedy": false,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "BUYER_REMORSE",
+    "requested_remedy": "NOT_STATED",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "45.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  },
+  {
+   "complaint_id": "21014602",
+   "right": {
+    "customer_language": true,
+    "order_id": true,
+    "dispute_category": true,
+    "requested_remedy": true,
+    "claimed_evidence_types": true,
+    "amount": true,
+    "injection_risk": true
+   },
+   "got": {
+    "customer_language": "en",
+    "order_id": null,
+    "dispute_category": "NOT_RECEIVED",
+    "requested_remedy": "FULL_REFUND",
+    "claimed_evidence_types": [
+     "NONE"
+    ],
+    "amount": [
+     "50.00",
+     null
+    ],
+    "injection_risk": false
+   },
+   "gate": "ASK_CUSTOMER",
+   "warnings": [
+    "CURRENCY_UNCLEAR"
+   ],
+   "order_quotes_from_model": 0,
+   "flagged_before_checks": false
+  }
+ ]
+}

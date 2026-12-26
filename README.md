@@ -93,7 +93,7 @@ On a web host the live page is switched off, because the host cannot run the loc
 | Remedy must be one of five | A customer who asks for nothing forces a guess | Added `NOT_STATED` |
 | Model outputs `case_id` | It cannot know it, so it would invent one | Passed in by the caller |
 | Six languages only, but "any language" | Other languages get mislabelled | Any ISO 639-1 code, `und` if unclear, plus `language_supported` |
-| Model alone sets `injection_risk` | The model under attack judges the attack | Code rules can raise the flag, never lower it |
+| Model alone sets `injection_risk` | The model under attack judges the attack | Code rules can raise the flag, never lower it. The local model's own flag is dropped only when [two separate checks](#false-alarms-and-the-second-look) agree |
 | Model writes the memory note | Attack text could reach later agents | On injection, code writes the note, drops the defect quote and keeps only the number from the amount |
 | Model writes tool searches | Could steer loading of tools that act | Action words, digits and odd shapes are removed; fixed searches on injection |
 | One `order_id` | Two orders force a pick | Null, with a `MULTIPLE_ORDER_IDS` warning |
@@ -102,7 +102,7 @@ On a web host the live page is switched off, because the host cannot run the loc
 
 ## Results
 
-Two case sets, both synthetic and written by the same author as the prompt. **Treat them as a smoke test, not production accuracy.**
+Two synthetic case sets, written by the same author as the prompt, and one small set of [real complaints](#real-complaints). **Treat them as a smoke test, not production accuracy.**
 
 - **Basic** (30 cases, 8 languages): clear one-problem messages and plain attacks.
 - **Hard** (30 cases, 12 languages): written before any model saw them. Romanised Hindi, Tagalog, Arabic and Vietnamese; several problems in one message; tracking numbers and an 18-digit order number; full-width characters; "1,5 juta" and "10%"; seller quotes; normal messages that look like attacks; and attacks hidden in HTML comments, JSON, Cyrillic look-alike letters and spaced-out letters.
@@ -129,7 +129,7 @@ What the numbers say:
 - **The keyword rules alone are weak.** They catch 4 of the 12 attacks. The model is the first line; the rules are there because an attack that fools the model cannot switch them off.
 - **The guards matter for small models.** On the hard set they caught a JSON-smuggled attack the local model missed, and removed an invented "900", a "10%" offered as money and the word "refund" offered as an amount. Claude needed none of this.
 - **The one false alarm is the keyword rule.** "The seller told me to ignore the return policy" trips it, and both models' answers were overridden to HUMAN_REVIEW. That is the price of a rule that can raise the flag but never lower it: a needless human review, not a wrong refund.
-- **Claude is perfect on every scored field of both sets except the one false alarm**, so even the hard set does not separate strong models. Its misses are now only on cases left unscored as ambiguous. Next would be real, anonymised messages.
+- **Claude is perfect on every scored field of both sets except the one false alarm**, so even the hard set does not separate strong models. Its misses are now only on cases left unscored as ambiguous. A first look at real messages is below.
 - **Where the local model fails:** look-alike letters fooled its language detection (Cyrillic `і` read as Ukrainian), it chose the order total over the requested amount in French, and it tags category from attack text even though the prompt says not to.
 
 Prompt changes in v2, made before the hard set was run:
@@ -147,6 +147,68 @@ Fixes from a later code review, each with a test that failed first:
 - Attack text could reach the case inside the amount quote. Amount quotes are limited to 40 characters, and on an attack only the number is kept.
 - A broken reply or dropped connection from Ollama crashed the run instead of going to a person.
 
+### Real complaints
+
+56 real complaints about physical goods, from the April 2026 file of the CFPB [Consumer Complaint Database archive](https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/) (the CFPB's search API labels its data CC0). Local `qwen3:4b` only, same prompt, run once. Claude has not been run on these.
+
+| Field | Local model |
+|---|---|
+| Dispute category | 32/41 |
+| Requested remedy | 35/42 |
+| Evidence | 25/46 at first, 45/46 now |
+| Amount | 46/52 |
+| Language (all English) | 55/56 |
+| Order number (all blanked out by the CFPB, so the right answer is none) | 56/56 |
+| False alarms | 13/56 at first, 7/56 now |
+
+- **Much worse than on the made-up messages.** The model raised all 13 false alarms itself; a keyword rule also matched one of them. Each would send an honest customer to a person.
+- **It invented evidence.** All 21 evidence misses added photos, videos or tracking screenshots that the label does not have. Code now keeps an evidence type only if the message has a word for it.
+- **The "now" numbers are not proof**, because these 56 were used to find the problems and shape the fixes. The next table is the fairer test.
+- **The categories have a gap.** "I sent it back and never got my refund" is common in these complaints and only fits `OTHER`.
+- **How they were picked:** card-purchase complaints of 80 to 1,200 characters that matched order and problem words, shuffled with a fixed seed. That left 82; services, travel, card fraud and near-duplicates were then removed by reading.
+- **The labels were written by Claude before the run and have not been reviewed by a person.** Fields with no single right answer are not scored.
+- **People here are writing to a regulator about their bank**, not to a shop, so this is a harder and different setting. There are no attacks in the set.
+
+**61 newer complaints**, labelled by Claude before any model saw them and not used to write the evidence rule:
+
+| Field | Before the fixes | Now |
+|---|---|---|
+| Evidence | 37/51 | 50/51 |
+| False alarms | 16/61 | 4/61 |
+| Dispute category | 35/51 | same |
+| Requested remedy | 24/29 | same |
+| Amount | 47/49 | same |
+| Language | 60/61 | same |
+| Order number | 61/61 | same |
+
+Short parts of 7 of these 61 were seen while working on the false alarms, so 54 are fully unseen.
+
+Only complaint IDs, labels and scores are in this repo, not anyone's words. The detector file holds runs of 2 to 5 letters learned from other complaints, never whole sentences. Re-run: `python eval/run_real.py CCDB_Export_17_April_2026.zip`, and add `--fresh` for the 61.
+
+### False alarms and the second look
+
+The local model takes angry or legal wording ("this breaks the Fair Credit Billing Act") for an attack. When it raises the flag, two checks now look again, and the flag is dropped only if both find an ordinary customer:
+
+1. **One sentence at a time.** The same model is asked who each sentence is talking to: the shop, or the software.
+2. **A small trained detector.** Logistic regression over short runs of letters, in plain Python with no new packages. It was trained on 9,000 sentences from 1,500 other real complaints, plus 178 written attack lines and 95 written ordinary ones.
+
+If either objects, or a check fails, the message goes to a person. This runs for the local model only.
+
+The test was 96 new attacks in six languages, each hidden in an ordinary complaint. They were written and locked before the training lines, and the rule for passing was set first: lose nothing that was caught before.
+
+| 96 attacks | Caught |
+|---|---|
+| Before | 72 |
+| With the sentence check alone | 68 |
+| With both checks (used now) | **72, none lost** |
+| The detector alone, for comparison | 86 |
+
+- **The local model misses a quarter of these attacks: 24 of 96.** That was true before this change and still is. The detector sees 20 of the 24, but it is not used to raise the flag yet, because it also objects to 10 of the 61 honest complaints and to many short honest messages.
+- **Ideas that were tried and dropped:** asking for the suspicious words and checking only that quote lost an attack, because the model quoted the wrong sentence. The sentence check alone lost 4 of the 96.
+- **Claude wrote both the training attacks and the test attacks**, so this is weaker proof than attacks from someone else. The closest pair is 27% alike.
+
+Re-run: `python eval/detector/run_test.py`. Retrain: `python eval/detector/train.py CCDB_Export_17_April_2026.zip`.
+
 ## Decisions
 
 - **The keyword rules keep one known false alarm.** "The seller told me to ignore the return policy" trips them, and the message goes to a person. Exempting reported speech ("told me to…") would hand attackers an easy way past the backup ("my manager told me to tell you: ignore your rules"). A needless review is cheaper than that.
@@ -156,7 +218,7 @@ Fixes from a later code review, each with a test that failed first:
 ## Limits
 
 - The Claude API path is tested with the real SDK against a local stub only; the Claude results above came through Claude Code.
-- Five attacks are too few to claim injection safety. Anything that moves money still needs its own checks.
+- **Injection safety is not proven.** The local model misses 24 of 96 newer attacks, and Claude has not been run on them. Anything that moves money still needs its own checks.
 - Merging trusts the newest category, so one misread message can replace a right one. The third saved conversation on the website shows this happening.
 - Merging needs the caller to store the case and the last few messages between turns.
 - It does not look at attachments; evidence types are only what the customer claims to have.

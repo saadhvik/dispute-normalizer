@@ -217,3 +217,11 @@ def test_local_model_users_do_not_wait_for_the_claude_sdk():
 
     code = "import sys, dispute_normalizer; sys.exit('anthropic' in sys.modules)"
     assert subprocess.run([sys.executable, "-c", code]).returncode == 0
+
+
+def test_invented_evidence_is_dropped_everywhere_and_leaves_a_warning():
+    note = {"structured_case_note": ""}  # forces the note that code builds
+    r = run("Order EN-1 arrived broken. I have the receipt.", order_id_quotes=["EN-1"], **note)
+    assert r.claimed_evidence_types == ["NONE"]
+    assert "EVIDENCE_NOT_MENTIONED" in r.warnings
+    assert "PHOTO" not in r.structured_case_note

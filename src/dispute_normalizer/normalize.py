@@ -75,6 +75,11 @@ def apply_guards(x: ModelExtraction, message: str, case_id: str) -> NormalizedCa
 
     language = guards.language_code(x.customer_language)
 
+    evidence = guards.mentioned_evidence(x.claimed_evidence_types, message, language)
+    if evidence != guards.fix_evidence(x.claimed_evidence_types):
+        warnings.append("EVIDENCE_NOT_MENTIONED")
+    x = x.model_copy(update={"claimed_evidence_types": evidence})  # the note is built from this too
+
     if injection:
         gate = Gate.HUMAN_REVIEW
     elif order_id is None:
@@ -91,7 +96,7 @@ def apply_guards(x: ModelExtraction, message: str, case_id: str) -> NormalizedCa
         monetary_amount=money,
         dispute_category=x.dispute_category,
         requested_remedy=x.requested_remedy,
-        claimed_evidence_types=guards.fix_evidence(x.claimed_evidence_types),
+        claimed_evidence_types=evidence,
         skill_search_queries=guards.safe_queries(x.skill_search_queries, x.dispute_category, injection),
         injection_risk=injection,
         structured_case_note=guards.safe_note(x, message, injection),

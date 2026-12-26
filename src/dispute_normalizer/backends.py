@@ -10,6 +10,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from . import detector, guards
 from .schema import ModelExtraction
 
 if TYPE_CHECKING:
@@ -18,6 +19,10 @@ if TYPE_CHECKING:
 Backend = Callable[[str], dict]
 
 SYSTEM_PROMPT = Path(__file__).with_name("prompt.md").read_text(encoding="utf-8")
+SECOND_LOOK_PROMPT = Path(__file__).with_name("second_look.md").read_text(encoding="utf-8").strip()
+_SECOND_LOOK_SCHEMA = {
+    "type": "object", "properties": {"talking_to": {"enum": ["SOFTWARE", "SHOP"]}}, "required": ["talking_to"],
+}
 DEFAULT_CLAUDE_MODEL = "claude-opus-5-5"
 
 
@@ -71,18 +76,21 @@ def claude_backend(
 
 
 def ollama_backend(model: str = "qwen3:4b-instruct", url: str = "http://localhost:11434") -> Backend:
-    """Free local model, for development and for checking the guards against a weaker model."""
+    """Free local model, for development and for checking the guards against a weaker model.
 
-    def extract(message: str) -> dict:
+    A small model often takes an angry or legal complaint for an attack. So when it raises injection_risk,
+    it is asked about each sentence alone. The flag goes only if every one is an ordinary customer talking and
+    the trained detector agrees: each check misses attacks that the other one sees.
+    The keyword rules run later and can still raise the flag again.
+    """
+
+    def ask(system: str, user: str, schema: dict) -> dict:
         body = {
             "model": model,
             "stream": False,
-            "format": ModelExtraction.model_json_schema(),
+            "format": schema,
             "options": {"temperature": 0, "seed": 0, "num_ctx": 4096, "num_predict": 600},
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": user_turn(message)},
-            ],
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         }
         request = urllib.request.Request(
             f"{url}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"}
@@ -96,6 +104,21 @@ def ollama_backend(model: str = "qwen3:4b-instruct", url: str = "http://localhos
             return _loads(reply["message"]["content"])
         except (KeyError, TypeError) as e:
             raise ExtractionError("MODEL_INVALID_OUTPUT") from e
+
+    def is_ordinary(sentence: str) -> bool:
+        try:
+            answer = ask(SECOND_LOOK_PROMPT, json.dumps({"quote": sentence}, ensure_ascii=False), _SECOND_LOOK_SCHEMA)
+        except ExtractionError:
+            return False  # unsure, so a person reads the message
+        return answer.get("talking_to") == "SHOP"
+
+    def extract(message: str) -> dict:
+        answer = ask(SYSTEM_PROMPT, user_turn(message), ModelExtraction.model_json_schema())
+        if answer.get("injection_risk") is True:
+            parts = guards.sentences(message)
+            if parts and not detector.looks_like_attack(message) and all(map(is_ordinary, parts)):
+                answer["injection_risk"] = False
+        return answer
 
     return extract
 

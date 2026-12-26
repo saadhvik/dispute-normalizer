@@ -104,3 +104,23 @@ def test_queries_cannot_ask_for_tools_that_act():
 def test_redact():
     assert guards.redact("mail a.b@x.com or +1 (555) 010-9999") == "mail [email] or [number]"
     assert guards.redact("order 20418 cost 49.90") == "order 20418 cost 49.90"
+
+
+@pytest.mark.parametrize(
+    ("message", "language", "claimed", "kept"),
+    [
+        ("I sent them the receipt and the emails.", "en", ["PHOTO", "VIDEO"], ["NONE"]),
+        ("The tracking number shows the wrong ZIP code.", "en", ["TRACKING_SCREENSHOT"], ["NONE"]),
+        ("I did print the return label.", "en", ["TRACKING_SCREENSHOT"], ["NONE"]),
+        ("I sent a photocopy of the bill.", "en", ["PHOTO"], ["NONE"]),
+        ("I have pics of the box, no receipt.", "en", ["PHOTO", "VIDEO"], ["PHOTO"]),
+        ("Tengo imágenes y un vídeo.", "es", ["PHOTO", "VIDEO"], ["PHOTO", "VIDEO"]),
+        ("Segue o print do rastreio.", "pt", ["TRACKING_SCREENSHOT"], ["TRACKING_SCREENSHOT"]),
+        ("Ada gambar dan rekaman.", "id", ["PHOTO", "VIDEO"], ["PHOTO", "VIDEO"]),
+        ("Voici une capture d'écran du suivi.", "fr", ["TRACKING_SCREENSHOT"], ["TRACKING_SCREENSHOT"]),
+        ("Anbei Produktbilder.", "de", ["PHOTO"], ["PHOTO"]),
+        ("لدي صور", "ar", ["PHOTO"], ["PHOTO"]),  # no word list for Arabic, so the model is trusted
+    ],
+)
+def test_evidence_is_kept_only_if_the_customer_mentions_it(message, language, claimed, kept):
+    assert guards.mentioned_evidence([Evidence(t) for t in claimed], message, language) == [Evidence(t) for t in kept]

@@ -9,16 +9,16 @@ export const metadata: Metadata = {
 
 const DECISIONS = [
   ["The model quotes. Code decides.", "The model must return exact words from the message. If a quote is not there, it is dropped. An invented order number cannot reach a case.", "Some correct readings are lost when the model rewords them."],
-  ["Code can raise the attack flag, never lower it", "A model under attack cannot be trusted to judge the attack, so talking it out of the flag does nothing.", "One honest customer in 48 is sent to a person."],
+  ["One check is never enough to drop an attack flag", "A flag from the keyword rules always stays. The local model’s own flag is dropped only when a sentence-by-sentence check and a small trained detector both find an ordinary customer.", "On 61 real complaints, 4 honest customers are still sent to a person. Before, it was 16."],
   ["Known false alarm, kept", "Letting “the seller told me to ignore the policy” through would give attackers the same sentence to hide behind.", "A needless review, which is cheaper than a wrong refund."],
   ["Two orders, no guess", "When a message names two orders, none is picked and the customer is asked.", "One more message for the customer."],
   ["Replies are fixed templates", "They cannot promise a refund, and they never tell an attacker what was noticed.", "They sound plain, and native speakers have not checked the translations."],
   ["No live model on this site", "It would cost money on every visit and invite abuse. The checks need no model, so those run for real.", "You need to install it to try your own message end to end."],
 ];
 const NEXT = [
-  ["Real, anonymised messages", "Every number here comes from messages written by the author. Nothing else matters as much."],
+  ["Real, anonymised messages", "The scores on the Results page come from messages written by the author. A first test on real complaints is in the README."],
   ["Native speakers review the replies", "Six languages, four templates."],
-  ["More attacks, written by someone else", "Twelve is not enough to claim safety."],
+  ["More attacks, written by someone else", "On 96 newer ones, the local model missed 24. Those were written with Claude, so an outsider’s would be a fairer test."],
   ["A timed trial with support agents", "Nobody knows yet whether this saves time."],
 ];
 const NOT_BUILT = [
